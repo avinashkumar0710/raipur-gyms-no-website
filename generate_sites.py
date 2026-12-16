@@ -20,7 +20,7 @@ def make_page(gym):
     address = gym['Address']
     contact = gym['Contact Number']
     status = gym['Website Status']
-    slug = slugify(name)
+    slug = gym.get('_slug', slugify(name))
     
     contact_html = f'<p><strong>Phone:</strong> <a href="tel:{contact.replace(" ", "").replace("+", "")}">{contact}</a></p>' if contact else '<p><strong>Phone:</strong> Not available</p>'
     
@@ -81,7 +81,7 @@ def make_index(gyms):
     for gym in gyms:
         name = gym['Gym Name']
         rating = gym['Rating (Google Maps)']
-        slug = slugify(name)
+        slug = gym.get('_slug', slugify(name))
         links += f'    <li><a href="{slug}.html">{name}</a> - Rating: {rating}</li>\n'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -125,9 +125,21 @@ with open(CSV_PATH, 'r', encoding='utf-8') as f:
     reader = csv.DictReader(f)
     gyms = list(reader)
 
+# Assign a unique slug to each gym (append a number on collision)
+used_slugs = set()
+for gym in gyms:
+    base = slugify(gym['Gym Name'])
+    slug = base
+    n = 2
+    while slug in used_slugs:
+        slug = f"{base}-{n}"
+        n += 1
+    used_slugs.add(slug)
+    gym['_slug'] = slug
+
 # Generate individual pages
 for gym in gyms:
-    slug = slugify(gym['Gym Name'])
+    slug = gym['_slug']
     html = make_page(gym)
     path = os.path.join(OUT_DIR, f"{slug}.html")
     with open(path, 'w', encoding='utf-8') as f:
@@ -137,7 +149,7 @@ for gym in gyms:
 # Generate index page
 index_html = make_index(gyms)
 with open(os.path.join(OUT_DIR, "index.html"), 'w', encoding='utf-8') as f:
-    f.write(index_html)
-print("Created: index.html")
+        f.write(index_html)
+    print("Created: index.html")
 
-print(f"\nTotal: {len(gyms)} gym pages + 1 index page generated in '{OUT_DIR}/'")
+print(f"\nOtal: {len(gyms)} gym pages + 1 index page generated in '{OUT_DIR}/'")
