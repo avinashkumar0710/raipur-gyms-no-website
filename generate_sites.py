@@ -123,7 +123,18 @@ def make_index(gyms):
 
 with open(CSV_PATH, 'r', encoding='utf-8') as f:
     reader = csv.DictReader(f)
-    gyms = list(reader)
+    fieldnames = list(reader.fieldnames or [])
+    rows = list(reader)
+
+# Drop exact duplicate rows (same name and same details); keep the first one.
+seen = set()
+gyms = []
+for row in rows:
+    key = tuple(row.get(k, '') for k in fieldnames if k != '_slug')
+    if key in seen:
+        continue
+    seen.add(key)
+    gyms.append(row)
 
 # Assign a unique slug to each gym (append a number on collision)
 used_slugs = set()
@@ -149,7 +160,7 @@ for gym in gyms:
 # Generate index page
 index_html = make_index(gyms)
 with open(os.path.join(OUT_DIR, "index.html"), 'w', encoding='utf-8') as f:
-        f.write(index_html)
-    print("Created: index.html")
+    f.write(index_html)
+print("Created: index.html")
 
-print(f"\nOtal: {len(gyms)} gym pages + 1 index page generated in '{OUT_DIR}/'")
+print(f"\nTotal: {len(gyms)} gym pages + 1 index page generated in '{OUT_DIR}/'")
