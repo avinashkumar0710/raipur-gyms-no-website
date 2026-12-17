@@ -1,130 +1,240 @@
 import csv
+import html
+import json
 import os
 import re
+import shutil
+from urllib.parse import quote_plus
 
 CSV_PATH = "raipur_gyms_no_website_with_contact.csv"
+DETAILS_PATH = "gym_details.json"
+STYLE_PATH = "style.css"
+APP_PATH = "app.js"
 OUT_DIR = "sites"
 
 os.makedirs(OUT_DIR, exist_ok=True)
 
+
 def slugify(name):
     s = name.lower().strip()
     s = re.sub(r'[^a-z0-9]+', '-', s)
-    s = s.strip('-')
-    return s
+    return s.strip('-')
 
-def make_page(gym):
+
+def esc(value):
+    return html.escape(str(value or ''), quote=True)
+
+
+def maps_search_url(name, address):
+    q = quote_plus(f"{name}, {address}, Raipur")
+    return f"https://www.google.com/maps/search/?api=1&query={q}"
+
+
+def maps_embed_url(name, address):
+    q = quote_plus(f"{name}, {address}, Raipur")
+    return f"https://www.google.com/maps?q={q}&output=embed"
+
+
+def open_days_text(hours):
+    if not hours:
+        return "Not listed"
+    for days, time in hours:
+        if "Mon–Sun" in days and time.lower() != "closed":
+            return "daily"
+    for days, time in hours:
+        if days == "Sun" and time.lower() == "closed":
+            return "6 days"
+    for days, time in hours:
+        if "Sun" in days and time.lower() != "closed":
+            return "7 days"
+    return "Varies by day"
+
+
+def badge_text(note, hours):
+    if note and "permanently" in note.lower():
+        return "Permanently closed"
+    if note and "temporarily" in note.lower():
+        return "Temporarily closed"
+    if hours:
+        return "Open " + open_days_text(hours)
+    return "Raipur gym"
+
+
+def gym_record(gym, details):
     name = gym['Gym Name']
-    rating = gym['Rating (Google Maps)']
-    reviews = gym['Reviews']
     address = gym['Address']
-    contact = gym['Contact Number']
-    status = gym['Website Status']
-    slug = gym.get('_slug', slugify(name))
-    
-    contact_html = f'<p><strong>Phone:</strong> <a href="tel:{contact.replace(" ", "").replace("+", "")}">{contact}</a></p>' if contact else '<p><strong>Phone:</strong> Not available</p>'
-    
+    slug = gym['_slug']
+    d = details.get(slug, {})
+    hours = d.get("hours", [])
+    note = d.get("note", "")
+    phone = d.get("phone") or gym.get('Contact Number', '')
+    return {
+        "slug": slug,
+        "name": name,
+        "rating": gym['Rating (Google Maps)'],
+        "reviews": gym['Reviews'],
+        "address": address,
+        "status": gym['Website Status'],
+        "area": d.get("area", "Raipur"),
+        "about": d.get("about") or f"{name} is a gym in Raipur. Address: {address}.",
+        "highlights": d.get("highlights", []),
+        "hours": hours,
+        "phone": phone,
+        "instagram": d.get("instagram", ""),
+        "facebook": d.get("facebook", ""),
+        "note": note,
+        "badge": badge_text(note, hours),
+        "mapsUrl": maps_search_url(name, address),
+        "embedUrl": maps_embed_url(name, address),
+    }
+
+
+def make_stub(rec):
+    name = rec["name"]
+    title = f"{name} | Gym in {rec['area']}, Raipur"
+    meta = (
+        f"{name} in {rec['area']}, Raipur. Rated {rec['rating']} on Google Maps "
+        f"from {rec['reviews']} reviews. Address, phone, opening hours and services."
+    )
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{name} - Gym in Raipur</title>
-  <style>
-    * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-    body {{ font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }}
-    .container {{ max-width: 800px; margin: 0 auto; padding: 20px; }}
-    header {{ background: #2c3e50; color: white; padding: 30px 20px; text-align: center; }}
-    header h1 {{ font-size: 2em; margin-bottom: 10px; }}
-    .rating {{ font-size: 1.2em; color: #f39c12; }}
-    .card {{ background: white; border-radius: 8px; padding: 25px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }}
-    .card h2 {{ color: #2c3e50; margin-bottom: 15px; border-bottom: 2px solid #3498db; padding-bottom: 8px; }}
-    .card p {{ margin: 10px 0; line-height: 1.6; }}
-    .badge {{ display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }}
-    .badge-no {{ background: #e74c3c; color: white; }}
-    .badge-fb {{ background: #3b5998; color: white; }}
-    .badge-ig {{ background: #e1306c; color: white; }}
-    footer {{ text-align: center; padding: 20px; color: #888; font-size: 0.9em; }}
-    a {{ color: #3498db; text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(meta)}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>{name}</h1>
-    <p class="rating">Rating: {rating} / 5.0 ({reviews} reviews)</p>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Raipur <span>Gyms</span></a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#hours">Hours</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="index.html">All gyms</a>
+    </div>
   </header>
-  <div class="container">
-    <div class="card">
-      <h2>About</h2>
-      <p><strong>Gym Name:</strong> {name}</p>
-      <p><strong>Google Maps Rating:</strong> {rating} / 5.0</p>
-      <p><strong>Total Reviews:</strong> {reviews}</p>
-      {contact_html}
-      <p><strong>Address:</strong> {address}</p>
-      <p><strong>Website Status:</strong> <span class="badge badge-{'no' if status=='No website' else 'fb' if 'Facebook' in status else 'ig'}">{status}</span></p>
+
+  <main id="gym-page" data-slug="{esc(rec['slug'])}">
+    <section class="section"><div class="container">
+      <h1>{esc(name)}</h1>
+      <p class="lead">Loading gym details&hellip;</p>
+      <noscript><p>Please turn on JavaScript to see this gym page, or open <a href="index.html">the gym list</a>.</p></noscript>
+    </div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>{esc(name)}</strong>, Raipur, Chhattisgarh.</p>
+      <p>Details from Google Maps and public listings. Confirm rates and timings with the gym.</p>
+      <p><a href="index.html">See all Raipur gyms</a></p>
     </div>
-    <div class="card">
-      <h2>Location</h2>
-      <p>{address}</p>
-      <p><a href="https://www.google.com/maps/search/{name.replace(' ', '+')}+Raipur" target="_blank">View on Google Maps</a></p>
-    </div>
-  </div>
-  <footer>
-    <p>Data sourced from Google Maps. &copy; 2026</p>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>'''
 
-def make_index(gyms):
-    links = ""
-    for gym in gyms:
-        name = gym['Gym Name']
-        rating = gym['Rating (Google Maps)']
-        slug = gym.get('_slug', slugify(name))
-        links += f'    <li><a href="{slug}.html">{name}</a> - Rating: {rating}</li>\n'
+
+def make_index(gyms, details):
+    total = len(gyms)
+    ratings = []
+    for g in gyms:
+        try:
+            ratings.append(float(g['Rating (Google Maps)']))
+        except ValueError:
+            pass
+    top_rating = max(ratings) if ratings else 0
+    with_phone = sum(
+        1 for g in gyms
+        if (details.get(g['_slug'], {}).get("phone") or g.get('Contact Number', ''))
+    )
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raipur Gyms Without Website</title>
-  <style>
-    * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-    body {{ font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }}
-    .container {{ max-width: 900px; margin: 0 auto; padding: 20px; }}
-    header {{ background: #2c3e50; color: white; padding: 30px 20px; text-align: center; }}
-    header h1 {{ font-size: 2em; margin-bottom: 10px; }}
-    .card {{ background: white; border-radius: 8px; padding: 25px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }}
-    .card h2 {{ color: #2c3e50; margin-bottom: 15px; }}
-    ul {{ list-style: none; padding: 0; }}
-    li {{ padding: 10px 15px; border-bottom: 1px solid #eee; }}
-    li:hover {{ background: #f9f9f9; }}
-    a {{ color: #3498db; text-decoration: none; font-weight: bold; }}
-    a:hover {{ text-decoration: underline; }}
-    .count {{ color: #888; font-size: 0.9em; margin-top: 10px; }}
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raipur Gyms | Gyms in Raipur, Chhattisgarh</title>
+  <meta name="description" content="Find a gym in Raipur, Chhattisgarh. {total} gyms with Google Maps ratings, reviews, addresses, phone numbers and opening hours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Raipur Gyms Without Own Website</h1>
-    <p>Gyms in Raipur, Chhattisgarh with Google Maps rating above 4.5</p>
-  </header>
-  <div class="container">
-    <div class="card">
-      <h2>Gym List</h2>
-      <ul>
-{links}      </ul>
-      <p class="count">Total: {len(gyms)} gyms</p>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Raipur <span>Gyms</span></a>
+      <nav>
+        <a href="#gyms">All gyms</a>
+        <a href="#about-list">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#gyms">Browse gyms</a>
     </div>
-  </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Raipur, Chhattisgarh</p>
+        <h1>Find your <span class="accent">gym</span> in Raipur.</h1>
+        <p class="lead">{total} gyms in Raipur with a Google Maps rating above 4.0 and a strong local following. See hours, phone number, address and services for each gym.</p>
+        <div class="stats">
+          <div><strong>{total}</strong><span>Gyms listed</span></div>
+          <div><strong>{top_rating:.1f}</strong><span>Top Google rating</span></div>
+          <div><strong>{with_phone}</strong><span>With phone number</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gyms" class="section">
+      <div class="container">
+        <h2>Gym list</h2>
+        <div class="search-box">
+          <input id="gym-search" type="search" placeholder="Search by gym name or area, for example Shankar Nagar" aria-label="Search gyms" />
+        </div>
+        <div class="gym-cards" id="gym-cards">
+          <p class="muted">Loading gyms&hellip;</p>
+        </div>
+        <p class="no-results" id="no-results">No gym matches your search. Try another name or area.</p>
+        <p class="count" id="count-line">Total: {total} gyms</p>
+        <noscript><p>Please turn on JavaScript to see the gym list.</p></noscript>
+      </div>
+    </section>
+
+    <section id="about-list" class="section section-alt">
+      <div class="container">
+        <h2>About this list</h2>
+        <p class="lead" style="max-width:760px;">Each gym has its own page with its address, phone number, opening hours, services and a Google Maps link. Details come from Google Maps and public listings, so confirm rates and timings with the gym before you visit.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Raipur Gyms</strong>, Chhattisgarh.</p>
+      <p>Data from Google Maps and public listings. Confirm details with the gym.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>'''
+
 
 with open(CSV_PATH, 'r', encoding='utf-8') as f:
     reader = csv.DictReader(f)
     fieldnames = list(reader.fieldnames or [])
     rows = list(reader)
+
+with open(DETAILS_PATH, 'r', encoding='utf-8') as f:
+    details = json.load(f)
 
 # Drop exact duplicate rows (same name and same details); keep the first one.
 seen = set()
@@ -148,19 +258,32 @@ for gym in gyms:
     used_slugs.add(slug)
     gym['_slug'] = slug
 
-# Generate individual pages
-for gym in gyms:
-    slug = gym['_slug']
-    html = make_page(gym)
-    path = os.path.join(OUT_DIR, f"{slug}.html")
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(html)
-    print(f"Created: {slug}.html")
+# Remove old generated pages so deleted gyms do not linger.
+for entry in os.listdir(OUT_DIR):
+    if entry.endswith('.html'):
+        os.remove(os.path.join(OUT_DIR, entry))
 
-# Generate index page
-index_html = make_index(gyms)
+# Shared assets
+shutil.copyfile(STYLE_PATH, os.path.join(OUT_DIR, "style.css"))
+shutil.copyfile(APP_PATH, os.path.join(OUT_DIR, "app.js"))
+
+records = [gym_record(g, details) for g in gyms]
+
+missing = [g['_slug'] for g in gyms if g['_slug'] not in details]
+if missing:
+    print("Missing details for:", ", ".join(missing))
+
+with open(os.path.join(OUT_DIR, "gyms.json"), 'w', encoding='utf-8') as f:
+    json.dump(records, f, ensure_ascii=False, indent=1)
+print("Created: gyms.json")
+
+for rec in records:
+    with open(os.path.join(OUT_DIR, f"{rec['slug']}.html"), 'w', encoding='utf-8') as f:
+        f.write(make_stub(rec))
+    print(f"Created: {rec['slug']}.html")
+
 with open(os.path.join(OUT_DIR, "index.html"), 'w', encoding='utf-8') as f:
-    f.write(index_html)
+    f.write(make_index(gyms, details))
 print("Created: index.html")
 
-print(f"\nTotal: {len(gyms)} gym pages + 1 index page generated in '{OUT_DIR}/'")
+print(f"\nTotal: {len(records)} gym pages + 1 index page generated in '{OUT_DIR}/'")

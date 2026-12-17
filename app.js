@@ -1,0 +1,179 @@
+(function () {
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function telHref(phone) {
+    return 'tel:' + String(phone).replace(/[^0-9+]/g, '');
+  }
+
+  function openDaysText(hours) {
+    if (!hours || !hours.length) return 'Not listed';
+    for (var i = 0; i < hours.length; i++) {
+      if (hours[i][0].indexOf('Mon–Sun') !== -1 && hours[i][1].toLowerCase() !== 'closed') return 'daily';
+    }
+    for (var j = 0; j < hours.length; j++) {
+      if (hours[j][0] === 'Sun' && hours[j][1].toLowerCase() === 'closed') return '6 days';
+    }
+    for (var k = 0; k < hours.length; k++) {
+      if (hours[k][0].indexOf('Sun') !== -1 && hours[k][1].toLowerCase() !== 'closed') return '7 days';
+    }
+    return 'Varies by day';
+  }
+
+  function loadGyms(callback) {
+    fetch('gyms.json')
+      .then(function (res) {
+        if (!res.ok) throw new Error('Bad response');
+        return res.json();
+      })
+      .then(callback)
+      .catch(function () {
+        var root = document.getElementById('gym-page') || document.getElementById('gym-cards');
+        if (root) {
+          root.innerHTML = '<p class="muted">Could not load gym details. Open <a href="index.html">the gym list</a> and try again.</p>';
+        }
+      });
+  }
+
+  function renderGym(root, g) {
+    var phone = g.phone || '';
+    var hours = g.hours || [];
+    var highlights = g.highlights || [];
+    var note = g.note || '';
+    var mapsUrl = g.mapsUrl;
+    var embedUrl = g.embedUrl;
+
+    var callHero = phone
+      ? '<a class="btn btn-primary" href="' + esc(telHref(phone)) + '">Call ' + esc(phone) + '</a>'
+      : '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Open in Google Maps</a>';
+    var callContact = phone
+      ? '<a class="btn btn-primary" href="' + esc(telHref(phone)) + '">Call the gym</a>'
+      : '';
+    var phoneBlock = phone
+      ? '<a href="' + esc(telHref(phone)) + '">' + esc(phone) + '</a>'
+      : '<span class="muted">Phone not listed online</span>';
+    var noticeHtml = note ? '<div class="notice">' + esc(note) + '</div>' : '';
+
+    var highlightsHtml = highlights.length
+      ? '<div><h2>Services and facilities</h2><ul class="feature-list">' +
+        highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') +
+        '</ul></div>'
+      : '<div><h2>Services and facilities</h2><p class="muted">This gym does not list its services online. Call or check Google Maps to ask about membership, equipment and classes.</p></div>';
+
+    var hoursHtml;
+    if (hours.length) {
+      hoursHtml = '<table class="hours-table"><tbody>' +
+        hours.map(function (row) {
+          return '<tr><th>' + esc(row[0]) + '</th><td>' + esc(row[1]) + '</td></tr>';
+        }).join('') +
+        '</tbody></table>';
+    } else {
+      hoursHtml = '<p class="muted">Opening hours are not listed online. Call the gym or open Google Maps to check before you visit.</p>';
+    }
+
+    var socials = '';
+    if (g.instagram) socials += '<a href="' + esc(g.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
+    if (g.facebook) socials += '<a href="' + esc(g.facebook) + '" target="_blank" rel="noopener">Facebook</a>';
+    var socialHtml = socials ? '<div class="social-row">' + socials + '</div>' : '';
+
+    var mapHtml = embedUrl
+      ? '<div class="map-box"><iframe title="Map of ' + esc(g.name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + esc(embedUrl) + '"></iframe></div>'
+      : '';
+
+    root.innerHTML =
+      '<section class="hero"><div class="container hero-grid"><div>' +
+        '<p class="eyebrow">Raipur gym · ' + esc(g.area) + '</p>' +
+        '<h1>' + esc(g.name) + '</h1>' +
+        '<p class="lead">' + esc(g.about) + '</p>' +
+        '<div class="hero-actions">' + callHero +
+          '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Get directions</a></div>' +
+        '<div class="stats">' +
+          '<div><strong>' + esc(g.rating) + '</strong><span>Google rating</span></div>' +
+          '<div><strong>' + esc(g.reviews) + '</strong><span>Reviews</span></div>' +
+          '<div><strong>' + esc(openDaysText(hours)) + '</strong><span>Opening days</span></div>' +
+        '</div>' + noticeHtml +
+      '</div>' +
+      '<div class="hero-card"><div class="badge">' + esc(g.badge) + '</div>' +
+        '<h3>' + esc(g.name) + '</h3><p>' + esc(g.address) + '</p><p>' + phoneBlock + '</p>' +
+        '<a class="map-link" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Open in Google Maps</a></div>' +
+      '</div></section>' +
+
+      '<section id="about" class="section"><div class="container two-col"><div>' +
+        '<h2>About the gym</h2><p>' + esc(g.about) + '</p>' +
+        '<p class="muted"><strong>Address:</strong> ' + esc(g.address) + '</p>' +
+        '<p class="muted"><strong>Website status:</strong> ' + esc(g.status) + '</p>' +
+      '</div>' + highlightsHtml + '</div></section>' +
+
+      '<section id="hours" class="section section-alt"><div class="container">' +
+        '<h2>Opening hours</h2>' + hoursHtml +
+        '<p class="muted" style="margin-top:18px;">Hours come from public listings and can change. Confirm with the gym before you visit.</p>' +
+      '</div></section>' +
+
+      '<section id="contact" class="section"><div class="container two-col"><div>' +
+        '<h2>Visit us</h2>' +
+        '<p><strong>Address</strong><br/>' + esc(g.address) + '</p>' +
+        '<p><strong>Phone</strong><br/>' + phoneBlock + '</p>' + socialHtml +
+        '<div class="hero-actions" style="margin-top:24px; margin-bottom:0;">' + callContact +
+          '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Directions</a>' +
+          '<a class="btn btn-ghost" href="index.html">All gyms</a></div>' +
+      '</div>' + mapHtml + '</div></section>';
+  }
+
+  function renderIndex(root, gyms) {
+    root.innerHTML = gyms.map(function (g) {
+      var badge = '';
+      if (g.note && g.note.toLowerCase().indexOf('permanently') !== -1) {
+        badge = '<span class="badge badge-muted">Permanently closed</span>';
+      } else if (g.note && g.note.toLowerCase().indexOf('temporarily') !== -1) {
+        badge = '<span class="badge badge-muted">Temporarily closed</span>';
+      }
+      var search = (g.name + ' ' + g.area + ' ' + g.address).toLowerCase();
+      return '<a class="gym-card" href="' + esc(g.slug) + '.html" data-search="' + esc(search) + '">' +
+        '<div class="top"><h3>' + esc(g.name) + '</h3><span class="rating">&#9733; ' + esc(g.rating) + '</span></div>' +
+        '<p class="area">' + esc(g.area) + ' · ' + esc(g.reviews) + ' reviews</p>' +
+        '<p class="addr">' + esc(g.address) + '</p>' + badge +
+        '<span class="view">View gym page &rarr;</span></a>';
+    }).join('');
+
+    var input = document.getElementById('gym-search');
+    var countLine = document.getElementById('count-line');
+    var noResults = document.getElementById('no-results');
+    if (!input) return;
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.gym-card'));
+    var total = cards.length;
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = !q || card.getAttribute('data-search').indexOf(q) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countLine) countLine.textContent = q ? ('Showing ' + shown + ' of ' + total + ' gyms') : ('Total: ' + total + ' gyms');
+      if (noResults) noResults.style.display = shown === 0 ? 'block' : 'none';
+    });
+  }
+
+  var gymRoot = document.getElementById('gym-page');
+  var listRoot = document.getElementById('gym-cards');
+  if (gymRoot) {
+    var slug = gymRoot.getAttribute('data-slug');
+    loadGyms(function (gyms) {
+      var gym = gyms.filter(function (g) { return g.slug === slug; })[0];
+      if (!gym) {
+        gymRoot.innerHTML = '<section class="section"><div class="container"><h2>Gym not found</h2><p class="muted">Go back to <a href="index.html">all Raipur gyms</a>.</p></div></section>';
+        return;
+      }
+      document.title = gym.name + ' | Gym in ' + gym.area + ', Raipur';
+      renderGym(gymRoot, gym);
+    });
+  } else if (listRoot) {
+    loadGyms(function (gyms) { renderIndex(listRoot, gyms); });
+  }
+})();
