@@ -38,9 +38,9 @@ jobs:
       - name: Copy pages to the site root
         run: |
           set -e
-          find . -maxdepth 1 -type f -name '*.html' -delete
           cp sites/*.html .
           cp sites/gyms.json .
+          rm -rf sites
 
       - name: Commit and push if anything changed
         run: |
