@@ -35,19 +35,35 @@ def maps_embed_url(name, address):
     return f"https://www.google.com/maps?q={q}&output=embed"
 
 
+DAY_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+
 def open_days_text(hours):
     if not hours:
         return "Not listed"
+    open_days = set()
     for days, time in hours:
-        if "Mon–Sun" in days and time.lower() != "closed":
+        if str(time).strip().lower() == "closed":
+            continue
+        label = str(days).strip()
+        if label.lower() in ("daily", "mon–sun", "mon-sun", "all days", "every day"):
             return "daily"
-    for days, time in hours:
-        if days == "Sun" and time.lower() == "closed":
-            return "6 days"
-    for days, time in hours:
-        if "Sun" in days and time.lower() != "closed":
-            return "7 days"
-    return "Varies by day"
+        for part in label.split(","):
+            part = part.strip()
+            m = re.match(r"^([A-Za-z]{3})[A-Za-z]*\s*[–-]\s*([A-Za-z]{3})", part)
+            if m:
+                a, b = m.group(1).title(), m.group(2).title()
+                if a in DAY_ORDER and b in DAY_ORDER:
+                    i, j = DAY_ORDER.index(a), DAY_ORDER.index(b)
+                    span = DAY_ORDER[i:j + 1] if i <= j else DAY_ORDER[i:] + DAY_ORDER[:j + 1]
+                    open_days.update(span)
+                continue
+            first = part.split()[0][:3].title() if part else ""
+            if first in DAY_ORDER:
+                open_days.add(first)
+    if not open_days:
+        return "Varies by day"
+    return f"{len(open_days)} days"
 
 
 def badge_text(note, hours):
