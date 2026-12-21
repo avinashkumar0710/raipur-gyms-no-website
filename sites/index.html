@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raipur Gyms | Gyms in Raipur, Chhattisgarh</title>
+  <meta name="description" content="Find a gym in Raipur, Chhattisgarh. 38 gyms with Google Maps ratings, reviews, addresses, phone numbers and opening hours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Raipur <span>Gyms</span></a>
+      <nav>
+        <a href="#gyms">All gyms</a>
+        <a href="#about-list">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#gyms">Browse gyms</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Raipur, Chhattisgarh</p>
+        <h1>Find your <span class="accent">gym</span> in Raipur.</h1>
+        <p class="lead">38 gyms in Raipur with a Google Maps rating above 4.0 and a strong local following. See hours, phone number, address and services for each gym.</p>
+        <div class="stats">
+          <div><strong>38</strong><span>Gyms listed</span></div>
+          <div><strong>5.0</strong><span>Top Google rating</span></div>
+          <div><strong>28</strong><span>With phone number</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gyms" class="section">
+      <div class="container">
+        <h2>Gym list</h2>
+        <div class="search-box">
+          <input id="gym-search" type="search" placeholder="Search by gym name or area, for example Shankar Nagar" aria-label="Search gyms" />
+        </div>
+        <div class="gym-cards" id="gym-cards">
+          <p class="muted">Loading gyms&hellip;</p>
+        </div>
+        <p class="no-results" id="no-results">No gym matches your search. Try another name or area.</p>
+        <p class="count" id="count-line">Total: 38 gyms</p>
+        <noscript><p>Please turn on JavaScript to see the gym list.</p></noscript>
+      </div>
+    </section>
+
+    <section id="about-list" class="section section-alt">
+      <div class="container">
+        <h2>About this list</h2>
+        <p class="lead" style="max-width:760px;">Each gym has its own page with its address, phone number, opening hours, services and a Google Maps link. Details come from Google Maps and public listings, so confirm rates and timings with the gym before you visit.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Raipur Gyms</strong>, Chhattisgarh.</p>
+      <p>Data from Google Maps and public listings. Confirm details with the gym.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
