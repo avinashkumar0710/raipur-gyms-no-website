@@ -104,14 +104,16 @@
     }
 
     var socials = '';
-    if (g.website) socials += '<a href="' + esc(g.website) + '" target="_blank" rel="noopener">Website</a>';
-    if (g.instagram) socials += '<a href="' + esc(g.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
-    if (g.facebook) socials += '<a href="' + esc(g.facebook) + '" target="_blank" rel="noopener">Facebook</a>';
+    if (g.website) socials += '<a class="btn-social website" href="' + esc(g.website) + '" target="_blank" rel="noopener">Website</a>';
+    if (g.instagram) socials += '<a class="btn-social instagram" href="' + esc(g.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
+    if (g.facebook) socials += '<a class="btn-social facebook" href="' + esc(g.facebook) + '" target="_blank" rel="noopener">Facebook</a>';
     var socialHtml = socials ? '<div class="social-row">' + socials + '</div>' : '';
 
-    var mapHtml = embedUrl
-      ? '<div class="map-box"><iframe title="Map of ' + esc(g.name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + esc(embedUrl) + '"></iframe></div>'
+    var mapFrame = embedUrl
+      ? '<iframe title="Map of ' + esc(g.name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + esc(embedUrl) + '"></iframe>'
       : '';
+    var mapHeroHtml = embedUrl ? '<section class="map-hero"><div class="container"><div class="map-box">' + mapFrame + '</div></div></section>' : '';
+    var price = g.price || '';
 
     root.innerHTML =
       '<section class="hero"><div class="container hero-grid"><div>' +
@@ -124,17 +126,20 @@
           '<div><strong>' + esc(g.rating) + '</strong><span>Google rating</span></div>' +
           '<div><strong>' + esc(g.reviews) + '</strong><span>Reviews</span></div>' +
           '<div><strong>' + esc(openDaysText(hours)) + '</strong><span>Opening days</span></div>' +
+          '<div class="stat-price"><strong>' + esc(price || 'Not listed') + '</strong><span>Price range</span></div>' +
         '</div>' + noticeHtml +
       '</div>' +
       '<div class="hero-card"><div class="badge">' + esc(g.badge) + '</div>' +
         '<h3>' + esc(g.name) + '</h3><p>' + esc(g.address) + '</p><p>' + phoneBlock + '</p>' +
         '<a class="map-link" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Open in Google Maps</a></div>' +
       '</div></section>' +
+      mapHeroHtml +
 
       '<section id="about" class="section"><div class="container two-col"><div>' +
         '<h2>About the gym</h2><p>' + esc(g.about) + '</p>' +
         '<p class="muted"><strong>Address:</strong> ' + esc(g.address) + '</p>' +
         '<p class="muted"><strong>Website status:</strong> ' + esc(g.status) + '</p>' +
+        (price ? '<p class="muted"><strong>Price:</strong> ' + esc(price) + '</p>' : '') +
       '</div>' + highlightsHtml + '</div></section>' +
 
       '<section id="hours" class="section section-alt"><div class="container">' +
@@ -142,14 +147,14 @@
         '<p class="muted" style="margin-top:18px;">Hours come from public listings and can change. Confirm with the gym before you visit.</p>' +
       '</div></section>' +
 
-      '<section id="contact" class="section"><div class="container two-col"><div>' +
+      '<section id="contact" class="section"><div class="container"><div>' +
         '<h2>Visit us</h2>' +
         '<p><strong>Address</strong><br/>' + esc(g.address) + '</p>' +
         '<p><strong>Phone</strong><br/>' + phoneBlock + '</p>' + socialHtml +
         '<div class="hero-actions" style="margin-top:24px; margin-bottom:0;">' + callContact +
           '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Directions</a>' +
           '<a class="btn btn-ghost" href="index.html">All gyms</a></div>' +
-      '</div>' + mapHtml + '</div></section>';
+      '</div></div></section>';
   }
 
   function renderIndex(root, gyms) {
