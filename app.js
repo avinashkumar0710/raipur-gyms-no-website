@@ -12,18 +12,43 @@
     return 'tel:' + String(phone).replace(/[^0-9+]/g, '');
   }
 
+  var DAY_ORDER = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
   function openDaysText(hours) {
     if (!hours || !hours.length) return 'Not listed';
+    var openDays = {};
     for (var i = 0; i < hours.length; i++) {
-      if (hours[i][0].indexOf('Mon–Sun') !== -1 && hours[i][1].toLowerCase() !== 'closed') return 'daily';
+      var days = String(hours[i][0]);
+      var time = String(hours[i][1] || '');
+      if (time.trim().toLowerCase() === 'closed') continue;
+      var label = days.trim();
+      if (/^(daily|mon[–-]sun|all days|every day)$/i.test(label)) return 'daily';
+      var parts = label.split(',');
+      for (var p = 0; p < parts.length; p++) {
+        var part = parts[p].trim();
+        var m = part.match(/^([A-Za-z]{3})[A-Za-z]*\s*[–-]\s*([A-Za-z]{3})/);
+        if (m) {
+          var a = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();
+          var b = m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase();
+          var ai = DAY_ORDER.indexOf(a), bi = DAY_ORDER.indexOf(b);
+          if (ai !== -1 && bi !== -1) {
+            var d = ai;
+            while (true) {
+              openDays[DAY_ORDER[d]] = true;
+              if (d === bi) break;
+              d = (d + 1) % 7;
+            }
+          }
+          continue;
+        }
+        var first = part ? part.split(/\s+/)[0].slice(0, 3) : '';
+        first = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+        if (DAY_ORDER.indexOf(first) !== -1) openDays[first] = true;
+      }
     }
-    for (var j = 0; j < hours.length; j++) {
-      if (hours[j][0] === 'Sun' && hours[j][1].toLowerCase() === 'closed') return '6 days';
-    }
-    for (var k = 0; k < hours.length; k++) {
-      if (hours[k][0].indexOf('Sun') !== -1 && hours[k][1].toLowerCase() !== 'closed') return '7 days';
-    }
-    return 'Varies by day';
+    var count = Object.keys(openDays).length;
+    if (!count) return 'Varies by day';
+    return count + ' days';
   }
 
   function loadGyms(callback) {
