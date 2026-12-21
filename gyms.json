@@ -408,14 +408,22 @@
   "address": "Bhanpuri, Raipur, Chhattisgarh 493221",
   "status": "No website",
   "area": "Bhanpuri",
-  "about": "Third space gym is in Bhanpuri, Raipur. No opening hours or service list are published online for this gym, so call or check Google Maps before you visit.",
-  "highlights": [],
-  "hours": [],
-  "phone": "",
+  "about": "Third Space Gym is in Bhanpuri, Raipur. Magicpin lists its opening hours as 10:00 AM–10:00 PM and gives the phone number +91 92000 90004. The gym has workout equipment and wheelchair access to the entrance and car park.",
+  "highlights": [
+   "Gym equipment and workout area",
+   "Wheelchair-accessible entrance and car park"
+  ],
+  "hours": [
+   [
+    "Mon–Sun",
+    "10:00 AM–10:00 PM"
+   ]
+  ],
+  "phone": "+91 92000 90004",
   "instagram": "",
-  "facebook": "",
+  "facebook": "https://www.facebook.com/p/Third-space-gym-100078766930114",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Third+space+gym%2C+Bhanpuri%2C+Raipur%2C+Chhattisgarh+493221%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Third+space+gym%2C+Bhanpuri%2C+Raipur%2C+Chhattisgarh+493221%2C+Raipur&output=embed"
  },
@@ -624,14 +632,37 @@
   "address": "TATEYAPARA CHOUK, Great Eastern Rd, Raipur, Chhattisgarh 492001",
   "status": "No website",
   "area": "Tateyapara",
-  "about": "Hussain Gym Service is at Tateyapara Chouk on Great Eastern Road. No reliable opening hours or service list were found online, so call or check Google Maps before you visit.",
-  "highlights": [],
-  "hours": [],
-  "phone": "",
+  "about": "Hussain Gym Service is at Tateyapara Chouk on Great Eastern Road, Raipur. Google Maps lists it open Mon–Thu and Sat from 10:00 AM to 6:00 PM, and closed on Friday and Sunday. Magicpin lists personal training, group training, online coaching and nutrition counselling. Magicpin also shows different timings (10:00 AM–8:00 PM), so call +91 88894 80505 before you visit.",
+  "highlights": [
+   "Gym training",
+   "Personal training",
+   "Group training",
+   "Online coaching",
+   "Nutrition counselling"
+  ],
+  "hours": [
+   [
+    "Mon–Thu",
+    "10:00 AM–6:00 PM"
+   ],
+   [
+    "Fri",
+    "Closed"
+   ],
+   [
+    "Sat",
+    "10:00 AM–6:00 PM"
+   ],
+   [
+    "Sun",
+    "Closed"
+   ]
+  ],
+  "phone": "+91 88894 80505",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 5 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=HUSSAIN+GYM+SERVICE%2C+TATEYAPARA+CHOUK%2C+Great+Eastern+Rd%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=HUSSAIN+GYM+SERVICE%2C+TATEYAPARA+CHOUK%2C+Great+Eastern+Rd%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  },
@@ -800,12 +831,17 @@
   "address": "Samta Colony Main Rd, Samta Colony, Raipur, Chhattisgarh 492001",
   "status": "No website",
   "area": "Samta Colony",
-  "about": "Star Fitness is on Samta Colony Main Road in Samta Colony. Google Maps reports this listing as permanently closed. Check another gym in the list if you plan to visit.",
-  "highlights": [],
+  "about": "Star Fitness is on Samta Colony Main Road in Samta Colony. Google Maps marks this listing as permanently closed. Public pages list weight-loss guidance, diet plans and certified fitness experts. Call +91 77248 80003 to confirm.",
+  "highlights": [
+   "Weight-loss guidance",
+   "Personalised diet plans",
+   "Toning and weight-gain guidance",
+   "Certified fitness experts"
+  ],
   "hours": [],
-  "phone": "",
-  "instagram": "",
-  "facebook": "",
+  "phone": "+91 77248 80003",
+  "instagram": "https://www.instagram.com/starfitnessraipur",
+  "facebook": "https://www.facebook.com/starfitnessweightlosscenter",
   "note": "Google Maps reports this gym as permanently closed.",
   "badge": "Permanently closed",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Star+Fitness%2C+Samta+Colony+Main+Rd%2C+Samta+Colony%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
@@ -1041,17 +1077,30 @@
   "address": "Shop No. 106, 1st Floor, Ask Business Triangle/ABT, inside Wallfort City, Bhatagaon, Raipur, Chhattisgarh 492013",
   "status": "No website",
   "area": "Bhatagaon",
-  "about": "Fitness 5 Raipur is in Shop 106, first floor of Ask Business Triangle (ABT) inside Wallfort City, Bhatagaon. It is listed as a yoga studio and meditation centre, and reviews mention yoga classes.",
+  "about": "Fitness 5 Raipur is in Shop 106 on the first floor of Ask Business Triangle (ABT) inside Wallfort City, Bhatagaon. It offers yoga, Zumba, meditation, kids' yoga, personal training and weight-loss programmes. Trustlist lists timings as Mon–Sat 9:00 AM–6:00 PM, closed on Sunday; call +91 91793 50200 to confirm.",
   "highlights": [
    "Yoga classes",
-   "Meditation"
+   "Zumba",
+   "Meditation",
+   "Kids' yoga",
+   "Personal training",
+   "Weight-loss programme"
   ],
-  "hours": [],
-  "phone": "",
-  "instagram": "",
-  "facebook": "",
+  "hours": [
+   [
+    "Mon–Sat",
+    "9:00 AM–6:00 PM"
+   ],
+   [
+    "Sun",
+    "Closed"
+   ]
+  ],
+  "phone": "+91 91793 50200",
+  "instagram": "https://www.instagram.com/sona4724947/",
+  "facebook": "https://www.facebook.com/61555217355096",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fitness+5+Raipur%2C+Shop+No.+106%2C+1st+Floor%2C+Ask+Business+Triangle%2FABT%2C+inside+Wallfort+City%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Fitness+5+Raipur%2C+Shop+No.+106%2C+1st+Floor%2C+Ask+Business+Triangle%2FABT%2C+inside+Wallfort+City%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
  },
@@ -1160,11 +1209,11 @@
   "address": "above Revive Saloon, in front of Jyoti Maa'm study circle, Avanti Vihar, Shankar Nagar, Raipur, Chhattisgarh 492004",
   "status": "No website",
   "area": "Avanti Vihar, Shankar Nagar",
-  "about": "Thakre's Gym & Fitness Center is above Revive Saloon, in front of Jyoti Maa'm Study Circle in Avanti Vihar, Shankar Nagar. Google Maps marks this listing as temporarily closed.",
+  "about": "Thakre's Gym & Fitness Center is above Revive Saloon, in front of Jyoti Maa'm Study Circle in Avanti Vihar, Shankar Nagar. Google Maps marks this listing as temporarily closed. No opening hours or service list are published online. Call +91 80855 45676 to confirm.",
   "highlights": [],
   "hours": [],
   "phone": "+91 80855 45676",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/gymbythakre",
   "facebook": "",
   "note": "Google Maps marks this gym as temporarily closed.",
   "badge": "Temporarily closed",
