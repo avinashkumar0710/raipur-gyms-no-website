@@ -104,6 +104,7 @@
     }
 
     var socials = '';
+    if (g.website) socials += '<a href="' + esc(g.website) + '" target="_blank" rel="noopener">Website</a>';
     if (g.instagram) socials += '<a href="' + esc(g.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
     if (g.facebook) socials += '<a href="' + esc(g.facebook) + '" target="_blank" rel="noopener">Facebook</a>';
     var socialHtml = socials ? '<div class="social-row">' + socials + '</div>' : '';
