@@ -1,0 +1,56 @@
+name: Rebuild gym website
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - raipur_gyms_no_website_with_contact.csv
+      - gym_details.json
+      - generate_sites.py
+      - style.css
+      - app.js
+      - .github/workflows/rebuild-site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-gym-website
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repository files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Make the gym pages
+        run: python generate_sites.py
+
+      - name: Copy pages to the site root
+        run: |
+          set -e
+          find . -maxdepth 1 -type f -name '*.html' -delete
+          cp sites/*.html .
+          cp sites/gyms.json .
+
+      - name: Commit and push if anything changed
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' gyms.json
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "Auto-build gym pages"
+            git push
+          fi
