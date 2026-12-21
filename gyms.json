@@ -1170,24 +1170,5 @@
   "badge": "Temporarily closed",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Thakre%27s+Gym+%26+Fitness+Center%2C+above+Revive+Saloon%2C+in+front+of+Jyoti+Maa%27m+study+circle%2C+Avanti+Vihar%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492004%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Thakre%27s+Gym+%26+Fitness+Center%2C+above+Revive+Saloon%2C+in+front+of+Jyoti+Maa%27m+study+circle%2C+Avanti+Vihar%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492004%2C+Raipur&output=embed"
- },
- {
-  "slug": "automation-test-gym",
-  "name": "Automation Test Gym",
-  "rating": "4.7",
-  "reviews": "10",
-  "address": "Test address, Raipur, Chhattisgarh 492001",
-  "status": "No website",
-  "area": "Raipur",
-  "about": "Automation Test Gym is a gym in Raipur. Address: Test address, Raipur, Chhattisgarh 492001.",
-  "highlights": [],
-  "hours": [],
-  "phone": "+91 90000 00000",
-  "instagram": "",
-  "facebook": "",
-  "note": "",
-  "badge": "Raipur gym",
-  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Automation+Test+Gym%2C+Test+address%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Automation+Test+Gym%2C+Test+address%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  }
 ]
