@@ -44,7 +44,8 @@ jobs:
                   details = json.load(f)
               with open('gym_details_extra.json', encoding='utf-8') as f:
                   extra = json.load(f)
-              details.update(extra)
+              for slug, patch in extra.items():
+                  details.setdefault(slug, {}).update(patch)
               with open('gym_details.json', 'w', encoding='utf-8') as f:
                   json.dump(details, f, ensure_ascii=False, indent=1)
               os.remove('gym_details_extra.json')
