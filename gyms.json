@@ -1284,7 +1284,10 @@
   "status": "No website",
   "area": "Avanti Vihar, Shankar Nagar",
   "about": "Thakre's Gym & Fitness Center is above Revive Saloon, in front of Jyoti Maa'm Study Circle in Avanti Vihar, Shankar Nagar. Google Maps marks this listing as temporarily closed. No opening hours or service list are published online. Call +91 80855 45676 to confirm.",
-  "highlights": [],
+  "highlights": [
+   "Personal trainer",
+   "Weight gain program"
+  ],
   "hours": [],
   "phone": "+91 80855 45676",
   "price": "₹2,000 / 3 months",
@@ -1305,15 +1308,29 @@
   "status": "Has website",
   "area": "Telibandha",
   "about": "Gotmefit is on the second floor of Ishwari Plaza on Telibandha Main Road, opposite Marine Drive in Telibandha, Raipur. It has its own website at https://www.gotmefit.com/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "CrossFit",
+   "Weight-loss counselling",
+   "Personal trainer",
+   "Wi-Fi"
+  ],
+  "hours": [
+   [
+    "Mon–Sat",
+    "6:00 AM–10:00 PM"
+   ],
+   [
+    "Sun",
+    "Closed"
+   ]
+  ],
   "phone": "+91 97136 00060",
   "price": "",
   "website": "https://www.gotmefit.com/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gotmefit%2C+2nd+Floor%2C+Ishwari+Plaza%2C+Telibandha+Main+Road%2C+in+front+of+Marine+Drive%2C+Moulipara%2C+Telibandha%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Gotmefit%2C+2nd+Floor%2C+Ishwari+Plaza%2C+Telibandha+Main+Road%2C+in+front+of+Marine+Drive%2C+Moulipara%2C+Telibandha%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  },
@@ -1326,15 +1343,32 @@
   "status": "Has website",
   "area": "Civil Lines",
   "about": "BodSquad is on Akashwani Main Road in Civil Lines, Raipur. It has its own website at https://bodsquad.in/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Cardio machines",
+   "Free weights area",
+   "Pilates studio",
+   "Group classes",
+   "Zumba",
+   "Yoga",
+   "Personal training",
+   "Nutrition coaching",
+   "Fitness assessments",
+   "Locker rooms",
+   "Stretching area"
+  ],
+  "hours": [
+   [
+    "Mon–Sun",
+    "6:00 AM–11:00 PM"
+   ]
+  ],
   "phone": "+91 62629 59595",
   "price": "₹5,000–₹6,500 / month",
   "website": "https://bodsquad.in/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=BodSquad%2C+Akashwani+Main+Road%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=BodSquad%2C+Akashwani+Main+Road%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  },
@@ -1347,15 +1381,33 @@
   "status": "Has website",
   "area": "VIP Chowk",
   "about": "Saicus Fitness (VIP Chowk Branch) is on the 7th floor of Currency Tower at VIP Chowk, opposite Babylon Tower, Raipur. It has its own website at https://saicusfitness.com/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Biomechanic equipment",
+   "Personal training",
+   "Group classes (Zumba, yoga, spin)",
+   "Functional training turf",
+   "Steam sauna",
+   "InBody body analysis",
+   "Lockers",
+   "Recovery fuel bar"
+  ],
+  "hours": [
+   [
+    "Mon–Sat",
+    "5:00 AM–11:00 PM"
+   ],
+   [
+    "Sun",
+    "8:00 AM–12:00 PM"
+   ]
+  ],
   "phone": "+91 70002 74845",
   "price": "₹10,000–₹12,000 / year",
   "website": "https://saicusfitness.com/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Saicus+Fitness+%28VIP+Chowk+Branch%29%2C+7th+Floor%2C+Currency+Tower%2C+VIP+Chowk%2C+opposite+Babylon+Tower%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Saicus+Fitness+%28VIP+Chowk+Branch%29%2C+7th+Floor%2C+Currency+Tower%2C+VIP+Chowk%2C+opposite+Babylon+Tower%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  },
@@ -1368,15 +1420,28 @@
   "status": "Has website",
   "area": "Santoshi Nagar",
   "about": "Strength Zone is on the second floor of Tiwari Buildcon Tower, opposite J.K. Telecom, in Moti Nagar, Krishna Nagar, Santoshi Nagar, Raipur. It has its own website at https://strengthzonegym.com/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Zumba",
+   "Aerobics",
+   "Locker facility"
+  ],
+  "hours": [
+   [
+    "Mon–Sat",
+    "6:00 AM–11:00 AM, 5:00 PM–10:00 PM"
+   ],
+   [
+    "Sun",
+    "Closed"
+   ]
+  ],
   "phone": "+91 99936 57567",
   "price": "₹15,000 / year",
   "website": "https://strengthzonegym.com/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Strength+zone%2C+2nd+Floor%2C+Tiwari+Buildcon+Tower%2C+in+front+of+J.K.+Telecom%2C+Moti+Nagar%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Strength+zone%2C+2nd+Floor%2C+Tiwari+Buildcon+Tower%2C+in+front+of+J.K.+Telecom%2C+Moti+Nagar%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
  },
@@ -1390,14 +1455,23 @@
   "area": "Santoshi Nagar",
   "about": "A11 Fitness is on Moti Nagar Main Road, beside the Indian Oil petrol pump in Santoshi Nagar, Raipur. It has its own website at https://a11.fitness/.",
   "highlights": [],
-  "hours": [],
+  "hours": [
+   [
+    "Mon–Sat",
+    "5:30 AM–10:30 PM"
+   ],
+   [
+    "Sun",
+    "8:00 AM–12:00 PM"
+   ]
+  ],
   "phone": "+91 72229 49827",
   "price": "",
   "website": "https://a11.fitness/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=A11+FITNESS%2C+Moti+Nagar+Main+Road%2C+beside+Indian+Oil+Petrol+Pump%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=A11+FITNESS%2C+Moti+Nagar+Main+Road%2C+beside+Indian+Oil+Petrol+Pump%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
  },
@@ -1410,15 +1484,29 @@
   "status": "Has website",
   "area": "Shailendra Nagar",
   "about": "Rush Fitness is on the second floor at C53 in Shailendra Nagar, Raipur. It has its own website at https://rushfitness.in/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Boxing",
+   "Pilates",
+   "Strength and conditioning",
+   "Dance",
+   "Yoga",
+   "Meditation",
+   "Zumba",
+   "Locker and shower facility"
+  ],
+  "hours": [
+   [
+    "Mon–Sun",
+    "6:00 AM–9:00 PM"
+   ]
+  ],
   "phone": "+91 91099 96526",
   "price": "₹5,800–₹9,400 / month",
   "website": "https://rushfitness.in/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rush+Fitness+%7C+Raipur%2C+2nd+floor%2C+C53%2C+Shailendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Rush+Fitness+%7C+Raipur%2C+2nd+floor%2C+C53%2C+Shailendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  },
@@ -1431,15 +1519,32 @@
   "status": "Has website",
   "area": "Fafadih",
   "about": "Kris Gethin Gyms Raipur is on the 6th floor of Pithalia Plaza in Fafadih, Raipur. It has its own website at https://gethingyms.com/raipur/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Cardio",
+   "Strength",
+   "Functional turf",
+   "Open-air terrace",
+   "Free parking",
+   "Lockers",
+   "Premium showers",
+   "Protein bar",
+   "Supplement store",
+   "Recovery area",
+   "Group classes"
+  ],
+  "hours": [
+   [
+    "Mon–Sun",
+    "5:00 AM–12:00 AM"
+   ]
+  ],
   "phone": "+91 82248 72222",
   "price": "₹16,000 / 6 months (offer)",
   "website": "https://gethingyms.com/raipur/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=KRIS+GETHIN+GYMS+-+RAIPUR%2C+6th+Floor%2C+Pithalia+Plaza%2C+Fafadih%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=KRIS+GETHIN+GYMS+-+RAIPUR%2C+6th+Floor%2C+Pithalia+Plaza%2C+Fafadih%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  },
@@ -1452,15 +1557,36 @@
   "status": "Has website",
   "area": "Mowa",
   "about": "Gear Up Fitness Centre is on SH 9 in Dubey Colony, Mowa, Raipur. It has its own website at https://gearupfitness.co.in/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Modern equipment",
+   "Weightlifting",
+   "Cardio",
+   "Strength training",
+   "Group classes",
+   "Zumba",
+   "Aerobics",
+   "Yoga",
+   "Kettlebell training",
+   "Nutrition plans",
+   "Professional trainers"
+  ],
+  "hours": [
+   [
+    "Mon–Sat",
+    "6:00 AM–1:00 PM, 5:00 PM–10:00 PM"
+   ],
+   [
+    "Sun",
+    "8:00 AM–11:00 AM"
+   ]
+  ],
   "phone": "+91 78933 00440",
   "price": "₹2,000 / month",
   "website": "https://gearupfitness.co.in/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gear+Up+Fitness+Centre%2C+SH+9%2C+Dubey+Colony%2C+Mowa%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Gear+Up+Fitness+Centre%2C+SH+9%2C+Dubey+Colony%2C+Mowa%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur&output=embed"
  },
@@ -1473,15 +1599,35 @@
   "status": "Has website",
   "area": "VIP Road",
   "about": "Chakra Athletica Raipur is at Currency Tower on VIP Road in Vishal Nagar, Raipur. It has its own website at https://chakraathletica.com/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "45-minute indoor cycling rides",
+   "Cycling shoes included for first ride"
+  ],
+  "hours": [
+   [
+    "Mon",
+    "6:30 AM–8:00 PM"
+   ],
+   [
+    "Tue–Fri",
+    "6:30 AM–8:30 PM"
+   ],
+   [
+    "Sat",
+    "6:30 AM–12:30 PM"
+   ],
+   [
+    "Sun",
+    "10:00 AM–12:30 PM"
+   ]
+  ],
   "phone": "+91 97556 61135",
   "price": "₹850 / class; ₹5,999 / month",
   "website": "https://chakraathletica.com/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chakra+Athletica+Raipur%2C+Currency+Tower%2C+VIP+Road%2C+Vishal+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Chakra+Athletica+Raipur%2C+Currency+Tower%2C+VIP+Road%2C+Vishal+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  },
@@ -1494,15 +1640,35 @@
   "status": "Has website",
   "area": "Santoshi Nagar",
   "about": "BODYFID Fitness Center is in Krishna Nagar, Santoshi Nagar, Raipur. It has its own website at https://bodyfid.com/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Training floor",
+   "Cardio zone",
+   "Steam bath",
+   "Lockers",
+   "Parking",
+   "Personal training",
+   "Weight loss",
+   "Strength training",
+   "Diet plans",
+   "Morning and evening sessions"
+  ],
+  "hours": [
+   [
+    "Mon–Sat",
+    "6:00 AM–11:00 AM, 5:00 PM–10:00 PM"
+   ],
+   [
+    "Sun",
+    "Closed"
+   ]
+  ],
   "phone": "+91 79998 77069",
   "price": "₹7,999 / year (offer)",
   "website": "https://bodyfid.com/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=BODYFID+FITNESS+CENTER%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=BODYFID+FITNESS+CENTER%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
  },
@@ -1515,15 +1681,33 @@
   "status": "Has website",
   "area": "Bhatagaon",
   "about": "MY-28 GYM is on the third floor of Anantra Mart Building in Bhatagaon, Raipur. It has its own website at https://my28gym.com/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Gym and strength",
+   "CrossFit",
+   "Cardio",
+   "Zumba",
+   "MMA",
+   "Martial arts",
+   "Modern equipment",
+   "Certified trainers"
+  ],
+  "hours": [
+   [
+    "Mon–Sat",
+    "6:00 AM–10:00 PM"
+   ],
+   [
+    "Sun",
+    "6:00 AM–12:00 PM"
+   ]
+  ],
   "phone": "+91 76970 82028",
   "price": "",
   "website": "https://my28gym.com/",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MY-28+GYM%2C+3rd+floor%2C+Anantra+Mart+Building%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=MY-28+GYM%2C+3rd+floor%2C+Anantra+Mart+Building%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
  },
@@ -1536,15 +1720,29 @@
   "status": "Instagram only",
   "area": "Kamal Vihar",
   "about": "Rajput Fitness is at C-16 near Varn Office in Kamal Vihar, Sector 9, Raipur. It shares updates on Instagram at https://www.instagram.com/rajputfitness_india/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Training floor",
+   "Swimming pool",
+   "Boxing ring",
+   "Pilates studio",
+   "Cardio zone",
+   "Spinning studio",
+   "Recovery and therapy center",
+   "CrossFit zone"
+  ],
+  "hours": [
+   [
+    "Mon–Sun",
+    "Open 24 hours"
+   ]
+  ],
   "phone": "+91 73899 13053",
-  "price": "",
+  "price": "Day pass ₹1,500; gym + pool day pass ₹2,000",
   "website": "",
   "instagram": "https://www.instagram.com/rajputfitness_india/",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rajput+fitness+-+Kamal+Vihar%2C+C-16%2C+near+Varn+Office%2C+Kamal+Vihar%2C+Sector+9%2C+Sector+8+A%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=Rajput+fitness+-+Kamal+Vihar%2C+C-16%2C+near+Varn+Office%2C+Kamal+Vihar%2C+Sector+9%2C+Sector+8+A%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
  },
@@ -1557,15 +1755,29 @@
   "status": "Instagram only",
   "area": "New Rajendra Nagar",
   "about": "ENERGYM Fitness is at Ashok Chambers in New Rajendra Nagar, Raipur. It shares updates on Instagram at https://www.instagram.com/energymfd/.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Unisex gym",
+   "Strength training",
+   "Cardio",
+   "Trainers"
+  ],
+  "hours": [
+   [
+    "Mon–Sat",
+    "6:00 AM–11:00 AM, 5:00 PM–10:00 PM"
+   ],
+   [
+    "Sun",
+    "Closed"
+   ]
+  ],
   "phone": "+91 70001 70850",
   "price": "",
   "website": "",
   "instagram": "https://www.instagram.com/energymfd/",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ENERGYM+Fitness%2C+Ashok+Chambers%2C+New+Rajendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=ENERGYM+Fitness%2C+Ashok+Chambers%2C+New+Rajendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  },
@@ -1578,15 +1790,31 @@
   "status": "No website",
   "area": "Pachpedi Naka",
   "about": "V45 Fitness Club is at Arihant Complex in Priyadarshini Nagar Colony, Pachpedi Naka, Raipur.",
-  "highlights": [],
-  "hours": [],
+  "highlights": [
+   "Strength training",
+   "Weight loss programs",
+   "Bodybuilding training",
+   "Personal coaching",
+   "Cardio equipment",
+   "Free weights"
+  ],
+  "hours": [
+   [
+    "Mon–Sat",
+    "5:30 AM–11:00 PM"
+   ],
+   [
+    "Sun",
+    "Closed"
+   ]
+  ],
   "phone": "+91 97530 77775",
   "price": "",
   "website": "",
   "instagram": "",
   "facebook": "",
   "note": "",
-  "badge": "Raipur gym",
+  "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=V45+Fitness+Club%2C+Arihant+Complex%2C+Priyadarshini+Nagar%2C+Priyadarshini+Nagar+Colony%2C+Pachpedi+Naka%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
   "embedUrl": "https://www.google.com/maps?q=V45+Fitness+Club%2C+Arihant+Complex%2C+Priyadarshini+Nagar%2C+Priyadarshini+Nagar+Colony%2C+Pachpedi+Naka%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
  }
