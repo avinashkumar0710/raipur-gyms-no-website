@@ -74,7 +74,8 @@
         }).join('') +
         '</tbody></table>';
     } else {
-      hoursHtml = '<p class="muted">Opening hours are not listed online. Call the gym or open Google Maps to check before you visit.</p>';
+      hoursHtml = '<table class="hours-table"><tbody><tr><th>Opening hours</th><td>Not listed</td></tr></tbody></table>';
+      hoursHtml += '<p class="muted" style="margin-top:12px;">Call the gym or open Google Maps to check hours before you visit.</p>';
     }
 
     var socials = '';
