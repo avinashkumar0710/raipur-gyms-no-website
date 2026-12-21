@@ -83,7 +83,7 @@ def gym_record(gym, details):
     d = details.get(slug, {})
     hours = d.get("hours", [])
     note = d.get("note", "")
-    phone = d.get("phone") or gym.get('Contact Number', '')
+    phone = (gym.get('Contact Number') or '').strip() or d.get("phone", "")
     return {
         "slug": slug,
         "name": name,
@@ -169,7 +169,7 @@ def make_index(gyms, details):
     top_rating = max(ratings) if ratings else 0
     with_phone = sum(
         1 for g in gyms
-        if (details.get(g['_slug'], {}).get("phone") or g.get('Contact Number', ''))
+        if ((g.get('Contact Number') or '').strip() or details.get(g['_slug'], {}).get("phone"))
     )
     return f'''<!DOCTYPE html>
 <html lang="en">
