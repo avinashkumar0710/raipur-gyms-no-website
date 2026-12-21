@@ -96,6 +96,7 @@ def gym_record(gym, details):
         "highlights": d.get("highlights", []),
         "hours": hours,
         "phone": phone,
+        "website": d.get("website", ""),
         "instagram": d.get("instagram", ""),
         "facebook": d.get("facebook", ""),
         "note": note,
