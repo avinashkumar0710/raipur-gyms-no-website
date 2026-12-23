@@ -1,3 +1,4 @@
+import argparse
 import csv
 import html
 import json
@@ -10,9 +11,8 @@ CSV_PATH = "raipur_gyms_no_website_with_contact.csv"
 DETAILS_PATH = "gym_details.json"
 STYLE_PATH = "style.css"
 APP_PATH = "app.js"
-OUT_DIR = "sites"
-
-os.makedirs(OUT_DIR, exist_ok=True)
+DEFAULT_OUT_DIR = "sites"
+SITE_BASE_URL = "https://avinashkumar0710.github.io/raipur-gyms-no-website"
 
 
 def slugify(name):
@@ -23,6 +23,10 @@ def slugify(name):
 
 def esc(value):
     return html.escape(str(value or ''), quote=True)
+
+
+def tel_href(phone):
+    return 'tel:' + re.sub(r'[^0-9+]', '', str(phone or ''))
 
 
 def maps_search_url(name, address):
@@ -107,13 +111,101 @@ def gym_record(gym, details):
     }
 
 
-def make_stub(rec):
+def render_gym_main(rec):
+    phone = rec["phone"] or ""
+    hours = rec["hours"] or []
+    highlights = rec["highlights"] or []
+    note = rec["note"] or ""
+    maps_url = rec["mapsUrl"]
+    embed_url = rec["embedUrl"]
+
+    if phone:
+        call_hero = f'<a class="btn btn-primary" href="{esc(tel_href(phone))}">Call {esc(phone)}</a>'
+        call_contact = f'<a class="btn btn-primary" href="{esc(tel_href(phone))}">Call the gym</a>'
+        phone_block = f'<a href="{esc(tel_href(phone))}">{esc(phone)}</a>'
+    else:
+        call_hero = f'<a class="btn btn-primary" target="_blank" rel="noopener" href="{esc(maps_url)}">Open in Google Maps</a>'
+        call_contact = ""
+        phone_block = '<span class="muted">Phone not listed online</span>'
+
+    notice_html = f'<div class="notice">{esc(note)}</div>' if note else ""
+
+    if highlights:
+        items = "".join(f"<li>{esc(h)}</li>" for h in highlights)
+        highlights_html = f'<div><h2>Services and facilities</h2><ul class="feature-list">{items}</ul></div>'
+    else:
+        highlights_html = '<div><h2>Services and facilities</h2><p class="muted">This gym does not list its services online. Call or check Google Maps to ask about membership, equipment and classes.</p></div>'
+
+    if hours:
+        rows_html = "".join(f"<tr><th>{esc(r[0])}</th><td>{esc(r[1])}</td></tr>" for r in hours)
+        hours_html = f'<table class="hours-table"><tbody>{rows_html}</tbody></table>'
+    else:
+        hours_html = '<table class="hours-table"><tbody><tr><th>Opening hours</th><td>Not listed</td></tr></tbody></table><p class="muted" style="margin-top:12px;">Call the gym or open Google Maps to check hours before you visit.</p>'
+
+    socials = []
+    if rec["website"]:
+        socials.append(f'<a class="btn-social website" href="{esc(rec["website"])}" target="_blank" rel="noopener">Website</a>')
+    if rec["instagram"]:
+        socials.append(f'<a class="btn-social instagram" href="{esc(rec["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
+    if rec["facebook"]:
+        socials.append(f'<a class="btn-social facebook" href="{esc(rec["facebook"])}" target="_blank" rel="noopener">Facebook</a>')
+    social_html = f'<div class="social-row">{"".join(socials)}</div>' if socials else ""
+
+    map_hero_html = ""
+    if embed_url:
+        map_hero_html = f'<section class="map-hero"><div class="container"><div class="map-box"><iframe title="Map of {esc(rec["name"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{esc(embed_url)}"></iframe></div></div></section>'
+
+    price = rec["price"] or ""
+    price_detail = f'<p class="muted"><strong>Price:</strong> {esc(price)}</p>' if price else ""
+
+    return (
+        f'<section class="hero"><div class="container hero-grid"><div>'
+        f'<p class="eyebrow">Raipur gym &middot; {esc(rec["area"])}</p>'
+        f'<h1>{esc(rec["name"])}</h1>'
+        f'<p class="lead">{esc(rec["about"])}</p>'
+        f'<div class="hero-actions">{call_hero}'
+        f'<a class="btn btn-ghost" target="_blank" rel="noopener" href="{esc(maps_url)}">Get directions</a></div>'
+        f'<div class="stats">'
+        f'<div><strong>{esc(rec["rating"])}</strong><span>Google rating</span></div>'
+        f'<div><strong>{esc(rec["reviews"])}</strong><span>Reviews</span></div>'
+        f'<div><strong>{esc(open_days_text(hours))}</strong><span>Opening days</span></div>'
+        f'<div class="stat-price"><strong>{esc(price or "Not listed")}</strong><span>Price range</span></div>'
+        f'</div>{notice_html}'
+        f'</div>'
+        f'<div class="hero-card"><div class="badge">{esc(rec["badge"])}</div>'
+        f'<h3>{esc(rec["name"])}</h3><p>{esc(rec["address"])}</p><p>{phone_block}</p>'
+        f'<a class="map-link" target="_blank" rel="noopener" href="{esc(maps_url)}">Open in Google Maps</a></div>'
+        f'</div></section>'
+        f'{map_hero_html}'
+        f'<section id="about" class="section"><div class="container two-col"><div>'
+        f'<h2>About the gym</h2><p>{esc(rec["about"])}</p>'
+        f'<p class="muted"><strong>Address:</strong> {esc(rec["address"])}</p>'
+        f'<p class="muted"><strong>Website status:</strong> {esc(rec["status"])}</p>'
+        f'{price_detail}'
+        f'</div>{highlights_html}</div></section>'
+        f'<section id="hours" class="section section-alt"><div class="container">'
+        f'<h2>Opening hours</h2>{hours_html}'
+        f'<p class="muted" style="margin-top:18px;">Hours come from public listings and can change. Confirm with the gym before you visit.</p>'
+        f'</div></section>'
+        f'<section id="contact" class="section"><div class="container"><div>'
+        f'<h2>Visit us</h2>'
+        f'<p><strong>Address</strong><br/>{esc(rec["address"])}</p>'
+        f'<p><strong>Phone</strong><br/>{phone_block}</p>{social_html}'
+        f'<div class="hero-actions" style="margin-top:24px; margin-bottom:0;">{call_contact}'
+        f'<a class="btn btn-ghost" target="_blank" rel="noopener" href="{esc(maps_url)}">Directions</a>'
+        f'<a class="btn btn-ghost" href="index.html">All gyms</a></div>'
+        f'</div></div></section>'
+    )
+
+
+def make_gym_page(rec):
     name = rec["name"]
     title = f"{name} | Gym in {rec['area']}, Raipur"
     meta = (
         f"{name} in {rec['area']}, Raipur. Rated {rec['rating']} on Google Maps "
         f"from {rec['reviews']} reviews. Address, phone, opening hours and services."
     )
+    body = render_gym_main(rec)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -139,12 +231,8 @@ def make_stub(rec):
     </div>
   </header>
 
-  <main id="gym-page" data-slug="{esc(rec['slug'])}">
-    <section class="section"><div class="container">
-      <h1>{esc(name)}</h1>
-      <p class="lead">Loading gym details&hellip;</p>
-      <noscript><p>Please turn on JavaScript to see this gym page, or open <a href="index.html">the gym list</a>.</p></noscript>
-    </div></section>
+  <main id="gym-page" data-slug="{esc(rec['slug'])}" data-prerendered="true">
+    {body}
   </main>
 
   <footer class="site-footer">
@@ -160,7 +248,27 @@ def make_stub(rec):
 </html>'''
 
 
-def make_index(gyms, details):
+def render_index_cards(records):
+    cards = []
+    for g in records:
+        badge = ""
+        note_lower = (g.get("note") or "").lower()
+        if "permanently" in note_lower:
+            badge = '<span class="badge badge-muted">Permanently closed</span>'
+        elif "temporarily" in note_lower:
+            badge = '<span class="badge badge-muted">Temporarily closed</span>'
+        search = f"{g['name']} {g['area']} {g['address']}".lower()
+        cards.append(
+            f'<a class="gym-card" href="{esc(g["slug"])}.html" data-search="{esc(search)}">'
+            f'<div class="top"><h3>{esc(g["name"])}</h3><span class="rating">&#9733; {esc(g["rating"])}</span></div>'
+            f'<p class="area">{esc(g["area"])} &middot; {esc(g["reviews"])} reviews</p>'
+            f'<p class="addr">{esc(g["address"])}</p>{badge}'
+            f'<span class="view">View gym page &rarr;</span></a>'
+        )
+    return "\n          ".join(cards)
+
+
+def make_index(gyms, details, records):
     total = len(gyms)
     ratings = []
     for g in gyms:
@@ -173,6 +281,7 @@ def make_index(gyms, details):
         1 for g in gyms
         if ((g.get('Contact Number') or '').strip() or details.get(g['_slug'], {}).get("phone"))
     )
+    cards_html = render_index_cards(records)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -217,12 +326,12 @@ def make_index(gyms, details):
         <div class="search-box">
           <input id="gym-search" type="search" placeholder="Search by gym name or area, for example Shankar Nagar" aria-label="Search gyms" />
         </div>
-        <div class="gym-cards" id="gym-cards">
-          <p class="muted">Loading gyms&hellip;</p>
+        <div class="gym-cards" id="gym-cards" data-prerendered="true">
+          {cards_html}
         </div>
         <p class="no-results" id="no-results">No gym matches your search. Try another name or area.</p>
         <p class="count" id="count-line">Total: {total} gyms</p>
-        <noscript><p>Please turn on JavaScript to see the gym list.</p></noscript>
+        <noscript><p>Please turn on JavaScript to filter the gym list.</p></noscript>
       </div>
     </section>
 
@@ -246,62 +355,100 @@ def make_index(gyms, details):
 </html>'''
 
 
-with open(CSV_PATH, 'r', encoding='utf-8') as f:
-    reader = csv.DictReader(f)
-    fieldnames = list(reader.fieldnames or [])
-    rows = list(reader)
+def make_sitemap(records):
+    urls = [f"{SITE_BASE_URL}/"] + [f"{SITE_BASE_URL}/{rec['slug']}.html" for rec in records]
+    entries = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in urls)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'{entries}\n'
+        '</urlset>\n'
+    )
 
-with open(DETAILS_PATH, 'r', encoding='utf-8') as f:
-    details = json.load(f)
 
-# Drop exact duplicate rows (same name and same details); keep the first one.
-seen = set()
-gyms = []
-for row in rows:
-    key = tuple(row.get(k, '') for k in fieldnames if k != '_slug')
-    if key in seen:
-        continue
-    seen.add(key)
-    gyms.append(row)
+def main():
+    parser = argparse.ArgumentParser(description="Generate static websites for every Raipur gym.")
+    parser.add_argument("--out", default=DEFAULT_OUT_DIR, help="Output directory (default: sites)")
+    args = parser.parse_args()
 
-# Assign a unique slug to each gym (append a number on collision)
-used_slugs = set()
-for gym in gyms:
-    base = slugify(gym['Gym Name'])
-    slug = base
-    n = 2
-    while slug in used_slugs:
-        slug = f"{base}-{n}"
-        n += 1
-    used_slugs.add(slug)
-    gym['_slug'] = slug
+    out_dir = args.out
+    os.makedirs(out_dir, exist_ok=True)
 
-# Remove old generated pages so deleted gyms do not linger.
-for entry in os.listdir(OUT_DIR):
-    if entry.endswith('.html'):
-        os.remove(os.path.join(OUT_DIR, entry))
+    with open(CSV_PATH, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
 
-# Shared assets
-shutil.copyfile(STYLE_PATH, os.path.join(OUT_DIR, "style.css"))
-shutil.copyfile(APP_PATH, os.path.join(OUT_DIR, "app.js"))
+    with open(DETAILS_PATH, 'r', encoding='utf-8') as f:
+        details = json.load(f)
 
-records = [gym_record(g, details) for g in gyms]
+    # Drop exact duplicate rows (same name and same details); keep the first one.
+    seen = set()
+    gyms = []
+    for row in rows:
+        if not (row.get('Gym Name') or '').strip():
+            continue
+        key = tuple(row.get(k, '') for k in fieldnames if k != '_slug')
+        if key in seen:
+            continue
+        seen.add(key)
+        gyms.append(row)
 
-missing = [g['_slug'] for g in gyms if g['_slug'] not in details]
-if missing:
-    print("Missing details for:", ", ".join(missing))
+    # Assign a unique slug to each gym (append a number on collision)
+    used_slugs = set()
+    for gym in gyms:
+        base = slugify(gym['Gym Name'])
+        slug = base
+        n = 2
+        while slug in used_slugs:
+            slug = f"{base}-{n}"
+            n += 1
+        used_slugs.add(slug)
+        gym['_slug'] = slug
 
-with open(os.path.join(OUT_DIR, "gyms.json"), 'w', encoding='utf-8') as f:
-    json.dump(records, f, ensure_ascii=False, indent=1)
-print("Created: gyms.json")
+    # Remove old generated pages so deleted gyms do not linger.
+    for entry in os.listdir(out_dir):
+        if entry.endswith('.html'):
+            os.remove(os.path.join(out_dir, entry))
 
-for rec in records:
-    with open(os.path.join(OUT_DIR, f"{rec['slug']}.html"), 'w', encoding='utf-8') as f:
-        f.write(make_stub(rec))
-    print(f"Created: {rec['slug']}.html")
+    # Shared assets (skip copy when building directly in repository root)
+    if os.path.abspath(out_dir) != os.path.abspath('.'):
+        shutil.copyfile(STYLE_PATH, os.path.join(out_dir, "style.css"))
+        shutil.copyfile(APP_PATH, os.path.join(out_dir, "app.js"))
 
-with open(os.path.join(OUT_DIR, "index.html"), 'w', encoding='utf-8') as f:
-    f.write(make_index(gyms, details))
-print("Created: index.html")
+    records = [gym_record(g, details) for g in gyms]
 
-print(f"\nTotal: {len(records)} gym pages + 1 index page generated in '{OUT_DIR}/'")
+    missing = [g['_slug'] for g in gyms if g['_slug'] not in details]
+    if missing:
+        print("Missing details for:", ", ".join(missing))
+
+    with open(os.path.join(out_dir, "gyms.json"), 'w', encoding='utf-8') as f:
+        json.dump(records, f, ensure_ascii=False, indent=1)
+    print("Created: gyms.json")
+
+    for rec in records:
+        with open(os.path.join(out_dir, f"{rec['slug']}.html"), 'w', encoding='utf-8') as f:
+            f.write(make_gym_page(rec))
+        print(f"Created: {rec['slug']}.html")
+
+    with open(os.path.join(out_dir, "index.html"), 'w', encoding='utf-8') as f:
+        f.write(make_index(gyms, details, records))
+    print("Created: index.html")
+
+    with open(os.path.join(out_dir, "sitemap.xml"), 'w', encoding='utf-8') as f:
+        f.write(make_sitemap(records))
+    print("Created: sitemap.xml")
+
+    # Verify every unique gym has a generated HTML file
+    missing_pages = [
+        rec['slug'] for rec in records
+        if not os.path.isfile(os.path.join(out_dir, f"{rec['slug']}.html"))
+    ]
+    if missing_pages:
+        raise RuntimeError(f"Missing generated pages for: {', '.join(missing_pages)}")
+
+    print(f"\nTotal: {len(records)} gym pages + 1 index page + sitemap.xml generated in '{out_dir}/'")
+
+
+if __name__ == "__main__":
+    main()

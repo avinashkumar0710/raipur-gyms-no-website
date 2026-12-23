@@ -60,7 +60,7 @@
       .then(callback)
       .catch(function () {
         var root = document.getElementById('gym-page') || document.getElementById('gym-cards');
-        if (root) {
+        if (root && root.getAttribute('data-prerendered') !== 'true') {
           root.innerHTML = '<p class="muted">Could not load gym details. Open <a href="index.html">the gym list</a> and try again.</p>';
         }
       });
@@ -157,6 +157,36 @@
       '</div></div></section>';
   }
 
+  function applySearchFilter(root) {
+    var input = document.getElementById('gym-search');
+    var countLine = document.getElementById('count-line');
+    var noResults = document.getElementById('no-results');
+    if (!input) return;
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.gym-card'));
+    var total = cards.length;
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+      card.style.display = match ? '' : 'none';
+      if (match) shown++;
+    });
+    if (countLine) countLine.textContent = q ? ('Showing ' + shown + ' of ' + total + ' gyms') : ('Total: ' + total + ' gyms');
+    if (noResults) noResults.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  function bindSearch(root) {
+    var input = document.getElementById('gym-search');
+    if (!input) return;
+    if (!input.getAttribute('data-search-bound')) {
+      input.setAttribute('data-search-bound', 'true');
+      input.addEventListener('input', function () {
+        applySearchFilter(root);
+      });
+    }
+    applySearchFilter(root);
+  }
+
   function renderIndex(root, gyms) {
     root.innerHTML = gyms.map(function (g) {
       var badge = '';
@@ -173,23 +203,7 @@
         '<span class="view">View gym page &rarr;</span></a>';
     }).join('');
 
-    var input = document.getElementById('gym-search');
-    var countLine = document.getElementById('count-line');
-    var noResults = document.getElementById('no-results');
-    if (!input) return;
-    var cards = Array.prototype.slice.call(root.querySelectorAll('.gym-card'));
-    var total = cards.length;
-    input.addEventListener('input', function () {
-      var q = input.value.trim().toLowerCase();
-      var shown = 0;
-      cards.forEach(function (card) {
-        var match = !q || card.getAttribute('data-search').indexOf(q) !== -1;
-        card.style.display = match ? '' : 'none';
-        if (match) shown++;
-      });
-      if (countLine) countLine.textContent = q ? ('Showing ' + shown + ' of ' + total + ' gyms') : ('Total: ' + total + ' gyms');
-      if (noResults) noResults.style.display = shown === 0 ? 'block' : 'none';
-    });
+    bindSearch(root);
   }
 
   var gymRoot = document.getElementById('gym-page');
@@ -206,6 +220,9 @@
       renderGym(gymRoot, gym);
     });
   } else if (listRoot) {
+    if (listRoot.getAttribute('data-prerendered') === 'true') {
+      bindSearch(listRoot);
+    }
     loadGyms(function (gyms) { renderIndex(listRoot, gyms); });
   }
 })();
