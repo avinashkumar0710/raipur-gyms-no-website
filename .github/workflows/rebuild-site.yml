@@ -1,6 +1,9 @@
 name: Rebuild gym website
 
 on:
+  schedule:
+    # Run every day at 00:30 UTC (06:00 AM IST)
+    - cron: "30 0 * * *"
   push:
     branches:
       - main
@@ -60,14 +63,32 @@ jobs:
           find . -maxdepth 1 -type f -name '*.html' -delete
           cp sites/*.html .
           cp sites/gyms.json .
+          cp sites/sitemap.xml .
           rm -rf sites
+
+      - name: Verify every gym page exists and summarize
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          with open('gyms.json', encoding='utf-8') as f:
+              gyms = json.load(f)
+          missing = [g['slug'] for g in gyms if not os.path.isfile(f"{g['slug']}.html")]
+          assert not missing, f"Missing HTML pages: {missing}"
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              with open(summary, 'a', encoding='utf-8') as out:
+                  out.write(f"### Gym Website Build Summary\n")
+                  out.write(f"- Total gym websites verified: **{len(gyms)}**\n")
+                  out.write(f"- Index & sitemap updated: `index.html`, `sitemap.xml`, `gyms.json`\n")
+          print(f"Verified {len(gyms)} gym pages.")
+          EOF
 
       - name: Commit and push if anything changed
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html' gyms.json gym_details.json
+          git add -A -- '*.html' gyms.json gym_details.json sitemap.xml
           if git ls-files --error-unmatch gym_details_extra.json >/dev/null 2>&1 || [ -e gym_details_extra.json ]; then
             git add -A -- gym_details_extra.json
           fi
