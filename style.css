@@ -48,6 +48,7 @@ body {
 }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #1a0f08; }
+.btn-whatsapp { background: #25d366; color: #052010; }
 .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--muted); }
 .btn-sm { padding: 9px 16px; font-size: 0.88rem; }

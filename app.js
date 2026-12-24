@@ -77,6 +77,11 @@
     var callHero = phone
       ? '<a class="btn btn-primary" href="' + esc(telHref(phone)) + '">Call ' + esc(phone) + '</a>'
       : '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Open in Google Maps</a>';
+    var whatsappBtn = g.whatsappUrl
+      ? '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + esc(g.whatsappUrl) + '">WhatsApp</a>'
+      : '';
+    var standaloneHref = 'websites/' + encodeURIComponent(g.slug) + '/';
+    var standaloneBtn = '<a class="btn btn-ghost" href="' + esc(standaloneHref) + '">Standalone website</a>';
     var callContact = phone
       ? '<a class="btn btn-primary" href="' + esc(telHref(phone)) + '">Call the gym</a>'
       : '';
@@ -120,8 +125,9 @@
         '<p class="eyebrow">Raipur gym · ' + esc(g.area) + '</p>' +
         '<h1>' + esc(g.name) + '</h1>' +
         '<p class="lead">' + esc(g.about) + '</p>' +
-        '<div class="hero-actions">' + callHero +
-          '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Get directions</a></div>' +
+        '<div class="hero-actions">' + callHero + whatsappBtn +
+          '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Get directions</a>' +
+          standaloneBtn + '</div>' +
         '<div class="stats">' +
           '<div><strong>' + esc(g.rating) + '</strong><span>Google rating</span></div>' +
           '<div><strong>' + esc(g.reviews) + '</strong><span>Reviews</span></div>' +
@@ -131,6 +137,7 @@
       '</div>' +
       '<div class="hero-card"><div class="badge">' + esc(g.badge) + '</div>' +
         '<h3>' + esc(g.name) + '</h3><p>' + esc(g.address) + '</p><p>' + phoneBlock + '</p>' +
+        '<p><a class="map-link" href="' + esc(standaloneHref) + '">Open standalone website &rarr;</a></p>' +
         '<a class="map-link" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Open in Google Maps</a></div>' +
       '</div></section>' +
       mapHeroHtml +
@@ -151,8 +158,9 @@
         '<h2>Visit us</h2>' +
         '<p><strong>Address</strong><br/>' + esc(g.address) + '</p>' +
         '<p><strong>Phone</strong><br/>' + phoneBlock + '</p>' + socialHtml +
-        '<div class="hero-actions" style="margin-top:24px; margin-bottom:0;">' + callContact +
+        '<div class="hero-actions" style="margin-top:24px; margin-bottom:0;">' + callContact + whatsappBtn +
           '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Directions</a>' +
+          standaloneBtn +
           '<a class="btn btn-ghost" href="index.html">All gyms</a></div>' +
       '</div></div></section>';
   }
@@ -166,11 +174,11 @@
         badge = '<span class="badge badge-muted">Temporarily closed</span>';
       }
       var search = (g.name + ' ' + g.area + ' ' + g.address).toLowerCase();
-      return '<a class="gym-card" href="' + esc(g.slug) + '.html" data-search="' + esc(search) + '">' +
+      return '<a class="gym-card" href="websites/' + esc(g.slug) + '/" data-search="' + esc(search) + '">' +
         '<div class="top"><h3>' + esc(g.name) + '</h3><span class="rating">&#9733; ' + esc(g.rating) + '</span></div>' +
         '<p class="area">' + esc(g.area) + ' · ' + esc(g.reviews) + ' reviews</p>' +
         '<p class="addr">' + esc(g.address) + '</p>' + badge +
-        '<span class="view">View gym page &rarr;</span></a>';
+        '<span class="view">Open gym website &rarr;</span></a>';
     }).join('');
 
     var input = document.getElementById('gym-search');

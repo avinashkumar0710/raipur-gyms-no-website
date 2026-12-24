@@ -6,6 +6,8 @@
   "reviews": "45",
   "address": "A CHOWK, AR Tower, 2nd floor, Shikshak Colony, Sunder Nagar, Raipur, Chhattisgarh 492013",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Sunder Nagar",
   "about": "Power Blaze Gym sits on the second floor of AR Tower at A Chowk in Shikshak Colony, Sunder Nagar. Members mention machines, trainers and a clean, air-conditioned floor in Google reviews.",
   "highlights": [
@@ -32,7 +34,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Power+Blaze+gym%2C+A+CHOWK%2C+AR+Tower%2C+2nd+floor%2C+Shikshak+Colony%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Power+Blaze+gym%2C+A+CHOWK%2C+AR+Tower%2C+2nd+floor%2C+Shikshak+Colony%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Power+Blaze+gym%2C+A+CHOWK%2C+AR+Tower%2C+2nd+floor%2C+Shikshak+Colony%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/power-blaze-gym/index.html"
  },
  {
   "slug": "fit-24-fitness-raipur",
@@ -41,6 +44,8 @@
   "reviews": "110",
   "address": "Hargun tower, near budhatalab, Maharajband talab, parshuram nagar, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919630596666?text=Hi+Fit+24+fitness+Raipur%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Parshuram Nagar",
   "about": "Fit 24 Fitness Raipur is in Hargun Tower near Budhatalab and Maharajband Talab in Parshuram Nagar. Google reviews mention a wide range of equipment, professional trainers and a lake-facing view.",
   "highlights": [
@@ -66,7 +71,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fit+24+fitness+Raipur%2C+Hargun+tower%2C+near+budhatalab%2C+Maharajband+talab%2C+parshuram+nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Fit+24+fitness+Raipur%2C+Hargun+tower%2C+near+budhatalab%2C+Maharajband+talab%2C+parshuram+nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Fit+24+fitness+Raipur%2C+Hargun+tower%2C+near+budhatalab%2C+Maharajband+talab%2C+parshuram+nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/fit-24-fitness-raipur/index.html"
  },
  {
   "slug": "mj-fitness",
@@ -75,6 +81,8 @@
   "reviews": "13",
   "address": "Patan - Raipur Rd, Moti Para, Raipur, Chhattisgarh 490042",
   "status": "No website",
+  "whatsapp": "Not listed",
+  "whatsappUrl": "",
   "area": "Moti Para",
   "about": "MJ Fitness is on Patan–Raipur Road in Moti Para. Reviewers mention basic exercise machines, personalised workout plans and diet tips from trainers.",
   "highlights": [
@@ -100,7 +108,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MJ+FITNESS%2C+Patan+-+Raipur+Rd%2C+Moti+Para%2C+Raipur%2C+Chhattisgarh+490042%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=MJ+FITNESS%2C+Patan+-+Raipur+Rd%2C+Moti+Para%2C+Raipur%2C+Chhattisgarh+490042%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=MJ+FITNESS%2C+Patan+-+Raipur+Rd%2C+Moti+Para%2C+Raipur%2C+Chhattisgarh+490042%2C+Raipur&output=embed",
+  "standalonePath": "websites/mj-fitness/index.html"
  },
  {
   "slug": "j7-fitness-raipur",
@@ -109,6 +118,8 @@
   "reviews": "291",
   "address": "2nd & 3rd floor, VIP TOWER, beside OVER BRIDGE, VIP ESTATE, Shankar Nagar, Raipur, Chhattisgarh 492014",
   "status": "Facebook only",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Shankar Nagar",
   "about": "J7 Fitness takes up the second and third floors of VIP Tower beside the overbridge in VIP Estate, Shankar Nagar. It offers gym training and group classes, including Zumba, yoga, dance and martial arts.",
   "highlights": [
@@ -135,7 +146,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=J7+Fitness+Raipur%2C+2nd+%26+3rd+floor%2C+VIP+TOWER%2C+beside+OVER+BRIDGE%2C+VIP+ESTATE%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=J7+Fitness+Raipur%2C+2nd+%26+3rd+floor%2C+VIP+TOWER%2C+beside+OVER+BRIDGE%2C+VIP+ESTATE%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=J7+Fitness+Raipur%2C+2nd+%26+3rd+floor%2C+VIP+TOWER%2C+beside+OVER+BRIDGE%2C+VIP+ESTATE%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur&output=embed",
+  "standalonePath": "websites/j7-fitness-raipur/index.html"
  },
  {
   "slug": "be-fit-fitness-center",
@@ -144,6 +156,8 @@
   "reviews": "418",
   "address": "2nd and 3rd Floor, KRC Tower, Mahadev Ghat Rd, Changurabhata, Raipur, Chhattisgarh 492013",
   "status": "Instagram only",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Changurabhata",
   "about": "Be Fit Fitness Center is on the second and third floors of KRC Tower on Mahadev Ghat Road, Changurabhata. The gym lists gym, yoga, Zumba and cardio, and reviewers mention Zumba sessions and a BMI machine.",
   "highlights": [
@@ -175,7 +189,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Be+Fit+Fitness+Center%2C+2nd+and+3rd+Floor%2C+KRC+Tower%2C+Mahadev+Ghat+Rd%2C+Changurabhata%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Be+Fit+Fitness+Center%2C+2nd+and+3rd+Floor%2C+KRC+Tower%2C+Mahadev+Ghat+Rd%2C+Changurabhata%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Be+Fit+Fitness+Center%2C+2nd+and+3rd+Floor%2C+KRC+Tower%2C+Mahadev+Ghat+Rd%2C+Changurabhata%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/be-fit-fitness-center/index.html"
  },
  {
   "slug": "dev-fitness-gym",
@@ -184,6 +199,8 @@
   "reviews": "12",
   "address": "Nahar Rd, above Tohfa Ghar Gift Shop, near Urmila Memorial Hospital, Dhebar City, Bhatagaon, Raipur, Chhattisgarh 492013",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Bhatagaon",
   "about": "DEV FITNESS & GYM is above Tohfa Ghar Gift Shop on Nahar Road, near Urmila Memorial Hospital in Dhebar City, Bhatagaon. A directory listing notes AC, certified trainers, parking, personal training, a weight-loss programme and Zumba.",
   "highlights": [
@@ -212,7 +229,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=DEV+FITNESS+%26+GYM%2C+Nahar+Rd%2C+above+Tohfa+Ghar+Gift+Shop%2C+near+Urmila+Memorial+Hospital%2C+Dhebar+City%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=DEV+FITNESS+%26+GYM%2C+Nahar+Rd%2C+above+Tohfa+Ghar+Gift+Shop%2C+near+Urmila+Memorial+Hospital%2C+Dhebar+City%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=DEV+FITNESS+%26+GYM%2C+Nahar+Rd%2C+above+Tohfa+Ghar+Gift+Shop%2C+near+Urmila+Memorial+Hospital%2C+Dhebar+City%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/dev-fitness-gym/index.html"
  },
  {
   "slug": "p1-fitness",
@@ -221,6 +239,8 @@
   "reviews": "173",
   "address": "2nd Floor, Medishine Hospital Road, opposite Raipur Convent School, Amlihdih, New Rajendra Nagar, Raipur, Tikrapara, Chhattisgarh 492001",
   "status": "Instagram only",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/918819811000?text=Hi+P1+Fitness%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "New Rajendra Nagar",
   "about": "P1 Fitness is a second-floor gym on Medishine Hospital Road, opposite Raipur Convent School in Amlihdih, New Rajendra Nagar. Its Instagram bio lists certified trainers, personalised diet plans, strength training, Zumba and yoga.",
   "highlights": [
@@ -248,7 +268,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=P1+Fitness%2C+2nd+Floor%2C+Medishine+Hospital+Road%2C+opposite+Raipur+Convent+School%2C+Amlihdih%2C+New+Rajendra+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=P1+Fitness%2C+2nd+Floor%2C+Medishine+Hospital+Road%2C+opposite+Raipur+Convent+School%2C+Amlihdih%2C+New+Rajendra+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=P1+Fitness%2C+2nd+Floor%2C+Medishine+Hospital+Road%2C+opposite+Raipur+Convent+School%2C+Amlihdih%2C+New+Rajendra+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/p1-fitness/index.html"
  },
  {
   "slug": "kaizen-fitness-lifestyle",
@@ -257,6 +278,8 @@
   "reviews": "173",
   "address": "The Walnut, B-30, near Ashadeep Hospital, New Rajendra Nagar, Raipur, Tikrapara, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "New Rajendra Nagar",
   "about": "Kaizen Fitness & Lifestyle is at The Walnut, B-30, near Ashadeep Hospital in New Rajendra Nagar. Google reviewers mention the trainers and equipment.",
   "highlights": [
@@ -280,7 +303,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kaizen+Fitness+%26+Lifestyle%2C+The+Walnut%2C+B-30%2C+near+Ashadeep+Hospital%2C+New+Rajendra+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Kaizen+Fitness+%26+Lifestyle%2C+The+Walnut%2C+B-30%2C+near+Ashadeep+Hospital%2C+New+Rajendra+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Kaizen+Fitness+%26+Lifestyle%2C+The+Walnut%2C+B-30%2C+near+Ashadeep+Hospital%2C+New+Rajendra+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/kaizen-fitness-lifestyle/index.html"
  },
  {
   "slug": "thakur-health-and-fitness",
@@ -289,6 +313,8 @@
   "reviews": "74",
   "address": "Main Road, main market, near Ganeshram Jiwnani School, Gandhi Nagar, Amlihdih, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "Not listed",
+  "whatsappUrl": "",
   "area": "Gandhi Nagar, Amlihdih",
   "about": "Thakur Health and Fitness is on Main Road in the main market, near Ganeshram Jiwnani School in Gandhi Nagar, Amlihdih. Reviewers mention the trainers and equipment.",
   "highlights": [
@@ -312,7 +338,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Thakur+Health+and+Fitness%2C+Main+Road%2C+main+market%2C+near+Ganeshram+Jiwnani+School%2C+Gandhi+Nagar%2C+Amlihdih%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Thakur+Health+and+Fitness%2C+Main+Road%2C+main+market%2C+near+Ganeshram+Jiwnani+School%2C+Gandhi+Nagar%2C+Amlihdih%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Thakur+Health+and+Fitness%2C+Main+Road%2C+main+market%2C+near+Ganeshram+Jiwnani+School%2C+Gandhi+Nagar%2C+Amlihdih%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/thakur-health-and-fitness/index.html"
  },
  {
   "slug": "ss-fitness",
@@ -321,6 +348,8 @@
   "reviews": "288",
   "address": "GOL CHOWK, ROAD, beside SHAHNAI GARDEN, Daganiya, NIT, Raipur, Chhattisgarh 492010",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/918770442565?text=Hi+SS+FITNESS%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Daganiya, NIT",
   "about": "SS FITNESS is on Gol Chowk Road beside Shahnai Garden in Daganiya, NIT. Listings mention weight training and cardio. Google Maps also lists wheelchair access for the car park, entrance, seating and toilet.",
   "highlights": [
@@ -350,7 +379,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=SS+FITNESS%2C+GOL+CHOWK%2C+ROAD%2C+beside+SHAHNAI+GARDEN%2C+Daganiya%2C+NIT%2C+Raipur%2C+Chhattisgarh+492010%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=SS+FITNESS%2C+GOL+CHOWK%2C+ROAD%2C+beside+SHAHNAI+GARDEN%2C+Daganiya%2C+NIT%2C+Raipur%2C+Chhattisgarh+492010%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=SS+FITNESS%2C+GOL+CHOWK%2C+ROAD%2C+beside+SHAHNAI+GARDEN%2C+Daganiya%2C+NIT%2C+Raipur%2C+Chhattisgarh+492010%2C+Raipur&output=embed",
+  "standalonePath": "websites/ss-fitness/index.html"
  },
  {
   "slug": "cuts-n-curves-gym",
@@ -359,6 +389,8 @@
   "reviews": "316",
   "address": "Shop, Gayatri Nagar, near Shrti block, Shankar Nagar, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/917999103245?text=Hi+Cuts+N+Curves+Gym%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Shankar Nagar",
   "about": "Cuts N Curves Gym is at Shop 1, Gayatri Nagar, near Shriti block in Shankar Nagar. Listings mention Zumba, yoga, Bollyrobics, fat-loss and weight-gain programmes, personal training, AC, parking and a water cooler.",
   "highlights": [
@@ -386,7 +418,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Cuts+N+Curves+Gym%2C+Shop%2C+Gayatri+Nagar%2C+near+Shrti+block%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Cuts+N+Curves+Gym%2C+Shop%2C+Gayatri+Nagar%2C+near+Shrti+block%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Cuts+N+Curves+Gym%2C+Shop%2C+Gayatri+Nagar%2C+near+Shrti+block%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/cuts-n-curves-gym/index.html"
  },
  {
   "slug": "madmoves-fun-fitness-community",
@@ -395,6 +428,8 @@
   "reviews": "226",
   "address": "1, Jalvihar Colony Rd, opp. Rotary Club, Civil Lines, Raipur, Chhattisgarh 492001",
   "status": "Instagram only",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/918881119255?text=Hi+MADMOvES+-+Fun+Fitness+Community%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Civil Lines",
   "about": "MADMOvES is a fun fitness community at 1, Jalvihar Colony Road, opposite Rotary Club in Civil Lines. It offers a mix of yoga, calisthenics and boxing, and is also listed for Pilates, dance and gymnastics.",
   "highlights": [
@@ -422,7 +457,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MADMOvES+-+Fun+Fitness+Community%2C+1%2C+Jalvihar+Colony+Rd%2C+opp.+Rotary+Club%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=MADMOvES+-+Fun+Fitness+Community%2C+1%2C+Jalvihar+Colony+Rd%2C+opp.+Rotary+Club%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=MADMOvES+-+Fun+Fitness+Community%2C+1%2C+Jalvihar+Colony+Rd%2C+opp.+Rotary+Club%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/madmoves-fun-fitness-community/index.html"
  },
  {
   "slug": "third-space-gym",
@@ -431,6 +467,8 @@
   "reviews": "160",
   "address": "Bhanpuri, Raipur, Chhattisgarh 493221",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Bhanpuri",
   "about": "Third Space Gym is in Bhanpuri, Raipur. Magicpin lists its opening hours as 10:00 AM–10:00 PM and gives the phone number +91 92000 90004. The gym has workout equipment and wheelchair access to the entrance and car park.",
   "highlights": [
@@ -451,7 +489,8 @@
   "note": "",
   "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Third+space+gym%2C+Bhanpuri%2C+Raipur%2C+Chhattisgarh+493221%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Third+space+gym%2C+Bhanpuri%2C+Raipur%2C+Chhattisgarh+493221%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Third+space+gym%2C+Bhanpuri%2C+Raipur%2C+Chhattisgarh+493221%2C+Raipur&output=embed",
+  "standalonePath": "websites/third-space-gym/index.html"
  },
  {
   "slug": "the-power-zone-gym",
@@ -460,6 +499,8 @@
   "reviews": "148",
   "address": "2nd Floor, infront of Rohinipuram talab, Thakur Singh Bhawan, Maitri Nagar, Sunder Nagar, Raipur, Chhattisgarh 492013",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919301833837?text=Hi+The+power+zone+Gym%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Sunder Nagar",
   "about": "The Power Zone Gym is on the second floor of Thakur Singh Bhawan, opposite Rohinipuram Talab in Maitri Nagar, Sunder Nagar. A directory listing mentions strength and cardio training, guided workout routines and personal fitness programmes.",
   "highlights": [
@@ -486,7 +527,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+power+zone+Gym%2C+2nd+Floor%2C+infront+of+Rohinipuram+talab%2C+Thakur+Singh+Bhawan%2C+Maitri+Nagar%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=The+power+zone+Gym%2C+2nd+Floor%2C+infront+of+Rohinipuram+talab%2C+Thakur+Singh+Bhawan%2C+Maitri+Nagar%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=The+power+zone+Gym%2C+2nd+Floor%2C+infront+of+Rohinipuram+talab%2C+Thakur+Singh+Bhawan%2C+Maitri+Nagar%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/the-power-zone-gym/index.html"
  },
  {
   "slug": "gs-gym",
@@ -495,6 +537,8 @@
   "reviews": "132",
   "address": "Chandwada, Purani Basti, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Purani Basti",
   "about": "GS gym is in Chandwada, Purani Basti. A Google review mentions an air-conditioned gym floor with workout equipment and trainer support.",
   "highlights": [
@@ -524,7 +568,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=GS+gym%2C+Chandwada%2C+Purani+Basti%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=GS+gym%2C+Chandwada%2C+Purani+Basti%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=GS+gym%2C+Chandwada%2C+Purani+Basti%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/gs-gym/index.html"
  },
  {
   "slug": "club-ganga-sagar",
@@ -533,6 +578,8 @@
   "reviews": "192",
   "address": "Doomar Talab Thana Rd, Amanaka, Raipur, Chhattisgarh 492099",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Amanaka",
   "about": "Club Ganga Sagar is on Doomar Talab Thana Road in Amanaka. Reviewers mention the gym equipment and trainers.",
   "highlights": [
@@ -557,7 +604,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Club+Ganga+Sagar%2C+Doomar+Talab+Thana+Rd%2C+Amanaka%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Club+Ganga+Sagar%2C+Doomar+Talab+Thana+Rd%2C+Amanaka%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Club+Ganga+Sagar%2C+Doomar+Talab+Thana+Rd%2C+Amanaka%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur&output=embed",
+  "standalonePath": "websites/club-ganga-sagar/index.html"
  },
  {
   "slug": "fit-cross-gym",
@@ -566,6 +614,8 @@
   "reviews": "179",
   "address": "Basant vihar, Colony, Gondwara Basti, Raipur, Chhattisgarh 492009",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/918770630492?text=Hi+FIT+CROSS+GYM%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Gondwara Basti",
   "about": "FIT CROSS GYM is in Basant Vihar Colony, Gondwara Basti. Listings mention gym workouts, yoga and Zumba, and Google Maps lists a wheelchair-accessible car park.",
   "highlights": [
@@ -592,7 +642,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=FIT+CROSS+GYM%2C+Basant+vihar%2C+Colony%2C+Gondwara+Basti%2C+Raipur%2C+Chhattisgarh+492009%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=FIT+CROSS+GYM%2C+Basant+vihar%2C+Colony%2C+Gondwara+Basti%2C+Raipur%2C+Chhattisgarh+492009%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=FIT+CROSS+GYM%2C+Basant+vihar%2C+Colony%2C+Gondwara+Basti%2C+Raipur%2C+Chhattisgarh+492009%2C+Raipur&output=embed",
+  "standalonePath": "websites/fit-cross-gym/index.html"
  },
  {
   "slug": "reformation-body-fitness",
@@ -601,6 +652,8 @@
   "reviews": "157",
   "address": "2nd floor, Hirapur Rd, beside Urban Biryani Restaurant, Sarvodaya Nagar, Mohba Bazar, Raipur, Chhattisgarh 492099",
   "status": "Instagram only",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Mohba Bazar",
   "about": "Reformation Body Fitness is on the second floor of a building on Hirapur Road, beside Urban Biryani Restaurant in Sarvodaya Nagar, Mohba Bazar. It is listed as a gym, dance hall, fitness centre, weight-loss service and yoga studio.",
   "highlights": [
@@ -627,7 +680,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Reformation+Body+Fitness%2C+2nd+floor%2C+Hirapur+Rd%2C+beside+Urban+Biryani+Restaurant%2C+Sarvodaya+Nagar%2C+Mohba+Bazar%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Reformation+Body+Fitness%2C+2nd+floor%2C+Hirapur+Rd%2C+beside+Urban+Biryani+Restaurant%2C+Sarvodaya+Nagar%2C+Mohba+Bazar%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Reformation+Body+Fitness%2C+2nd+floor%2C+Hirapur+Rd%2C+beside+Urban+Biryani+Restaurant%2C+Sarvodaya+Nagar%2C+Mohba+Bazar%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur&output=embed",
+  "standalonePath": "websites/reformation-body-fitness/index.html"
  },
  {
   "slug": "mv-fitness",
@@ -636,6 +690,8 @@
   "reviews": "127",
   "address": "Avanti Vihar, Shankar Nagar, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/917000064414?text=Hi+MV+Fitness%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Avanti Vihar, Shankar Nagar",
   "about": "MV Fitness is in Avanti Vihar, Shankar Nagar. Reviewers mention the gym machines and guidance from trainers.",
   "highlights": [
@@ -660,7 +716,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MV+Fitness%2C+Avanti+Vihar%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=MV+Fitness%2C+Avanti+Vihar%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=MV+Fitness%2C+Avanti+Vihar%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/mv-fitness/index.html"
  },
  {
   "slug": "hussain-gym-service",
@@ -669,6 +726,8 @@
   "reviews": "86",
   "address": "TATEYAPARA CHOUK, Great Eastern Rd, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/918889480505?text=Hi+HUSSAIN+GYM+SERVICE%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Tateyapara",
   "about": "Hussain Gym Service is at Tateyapara Chouk on Great Eastern Road, Raipur. Google Maps lists it open Mon–Thu and Sat from 10:00 AM to 6:00 PM, and closed on Friday and Sunday. Magicpin lists personal training, group training, online coaching and nutrition counselling. Magicpin also shows different timings (10:00 AM–8:00 PM), so call +91 88894 80505 before you visit.",
   "highlights": [
@@ -704,7 +763,8 @@
   "note": "",
   "badge": "Open 5 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=HUSSAIN+GYM+SERVICE%2C+TATEYAPARA+CHOUK%2C+Great+Eastern+Rd%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=HUSSAIN+GYM+SERVICE%2C+TATEYAPARA+CHOUK%2C+Great+Eastern+Rd%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=HUSSAIN+GYM+SERVICE%2C+TATEYAPARA+CHOUK%2C+Great+Eastern+Rd%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/hussain-gym-service/index.html"
  },
  {
   "slug": "prem-sir-and-fitness",
@@ -713,6 +773,8 @@
   "reviews": "128",
   "address": "374/2, Galli, Street Number 6, Katora Talab, Civil Lines, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919329091367?text=Hi+Prem+Sir+And+Fitness%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Katora Talab, Civil Lines",
   "about": "Prem Sir And Fitness is at 374/2, Galli, Street Number 6, Katora Talab in Civil Lines. It offers yoga, aerial yoga, power yoga, yoga therapy, Zumba, aerobics, gym training and individual training.",
   "highlights": [
@@ -739,7 +801,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Prem+Sir+And+Fitness%2C+374%2F2%2C+Galli%2C+Street+Number+6%2C+Katora+Talab%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Prem+Sir+And+Fitness%2C+374%2F2%2C+Galli%2C+Street+Number+6%2C+Katora+Talab%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Prem+Sir+And+Fitness%2C+374%2F2%2C+Galli%2C+Street+Number+6%2C+Katora+Talab%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/prem-sir-and-fitness/index.html"
  },
  {
   "slug": "the-emperor-health-and-fitness-centre",
@@ -748,6 +811,8 @@
   "reviews": "79",
   "address": "7M7F+JW6, Unnamed Road, Adarsh Nagar, LIC Colony, Mowa, Raipur, Chhattisgarh 492014",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Mowa",
   "about": "The Emperor Health and Fitness Centre is in Adarsh Nagar, LIC Colony, Mowa. A Google review mentions CrossFit training, and other reviews mention the trainers and music.",
   "highlights": [
@@ -776,7 +841,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Emperor+Health+and+Fitness+Centre%2C+7M7F%2BJW6%2C+Unnamed+Road%2C+Adarsh+Nagar%2C+LIC+Colony%2C+Mowa%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=The+Emperor+Health+and+Fitness+Centre%2C+7M7F%2BJW6%2C+Unnamed+Road%2C+Adarsh+Nagar%2C+LIC+Colony%2C+Mowa%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=The+Emperor+Health+and+Fitness+Centre%2C+7M7F%2BJW6%2C+Unnamed+Road%2C+Adarsh+Nagar%2C+LIC+Colony%2C+Mowa%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur&output=embed",
+  "standalonePath": "websites/the-emperor-health-and-fitness-centre/index.html"
  },
  {
   "slug": "natural-fitness-wellness-center",
@@ -785,6 +851,8 @@
   "reviews": "154",
   "address": "Vrindavan Apartment, near Vidyaniketan School, Avanti Vihar, Raipur, Chhattisgarh 492001",
   "status": "Instagram only",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919755281470?text=Hi+Natural+Fitness+%26+Wellness+Center%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Avanti Vihar",
   "about": "Natural Fitness & Wellness Center is at Vrindavan Apartment, near Vidyaniketan School in Avanti Vihar. It is listed for gym, cardio, CrossFit, yoga and Zumba.",
   "highlights": [
@@ -811,7 +879,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Natural+Fitness+%26+Wellness+Center%2C+Vrindavan+Apartment%2C+near+Vidyaniketan+School%2C+Avanti+Vihar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Natural+Fitness+%26+Wellness+Center%2C+Vrindavan+Apartment%2C+near+Vidyaniketan+School%2C+Avanti+Vihar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Natural+Fitness+%26+Wellness+Center%2C+Vrindavan+Apartment%2C+near+Vidyaniketan+School%2C+Avanti+Vihar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/natural-fitness-wellness-center/index.html"
  },
  {
   "slug": "niramayah-fitness-nutrition-club",
@@ -820,6 +889,8 @@
   "reviews": "54",
   "address": "Patan - Raipur Rd, Wood-I-Land Colony, PRT Colony, Raipur, Chhattisgarh 490042",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919112309112?text=Hi+Niramayah+Fitness+%26+Nutrition+Club%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Patan Road",
   "about": "Niramayah Fitness & Nutrition Club is on Patan–Raipur Road in Wood-I-Land Colony, PRT Colony. It is listed as a fitness centre; no specific services are published online.",
   "highlights": [],
@@ -841,7 +912,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Niramayah+Fitness+%26+Nutrition+Club%2C+Patan+-+Raipur+Rd%2C+Wood-I-Land+Colony%2C+PRT+Colony%2C+Raipur%2C+Chhattisgarh+490042%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Niramayah+Fitness+%26+Nutrition+Club%2C+Patan+-+Raipur+Rd%2C+Wood-I-Land+Colony%2C+PRT+Colony%2C+Raipur%2C+Chhattisgarh+490042%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Niramayah+Fitness+%26+Nutrition+Club%2C+Patan+-+Raipur+Rd%2C+Wood-I-Land+Colony%2C+PRT+Colony%2C+Raipur%2C+Chhattisgarh+490042%2C+Raipur&output=embed",
+  "standalonePath": "websites/niramayah-fitness-nutrition-club/index.html"
  },
  {
   "slug": "mahaveer-gym-and-fitness",
@@ -850,6 +922,8 @@
   "reviews": "70",
   "address": "Mahadev ghat chowk, near, Ma kanhaie, in front of Radhe hotel, parmeshwari mandir, Raipur, Chhattisgarh 492013",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Mahadev Ghat Chowk",
   "about": "Mahaveer Gym And Fitness is at Mahadev Ghat Chowk, near Ma Kanhai and in front of Radhe Hotel. A Google review mentions trainers, gym machines and free Wi-Fi.",
   "highlights": [
@@ -871,7 +945,8 @@
   "note": "",
   "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mahaveer+Gym+And+Fitness%2C+Mahadev+ghat+chowk%2C+near%2C+Ma+kanhaie%2C+in+front+of+Radhe+hotel%2C+parmeshwari+mandir%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Mahaveer+Gym+And+Fitness%2C+Mahadev+ghat+chowk%2C+near%2C+Ma+kanhaie%2C+in+front+of+Radhe+hotel%2C+parmeshwari+mandir%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Mahaveer+Gym+And+Fitness%2C+Mahadev+ghat+chowk%2C+near%2C+Ma+kanhaie%2C+in+front+of+Radhe+hotel%2C+parmeshwari+mandir%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/mahaveer-gym-and-fitness/index.html"
  },
  {
   "slug": "star-fitness",
@@ -880,6 +955,8 @@
   "reviews": "40",
   "address": "Samta Colony Main Rd, Samta Colony, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/917724880003?text=Hi+Star+Fitness%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Samta Colony",
   "about": "Star Fitness is on Samta Colony Main Road in Samta Colony. Google Maps marks this listing as permanently closed. Public pages list weight-loss guidance, diet plans and certified fitness experts. Call +91 77248 80003 to confirm.",
   "highlights": [
@@ -897,7 +974,8 @@
   "note": "Google Maps reports this gym as permanently closed.",
   "badge": "Permanently closed",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Star+Fitness%2C+Samta+Colony+Main+Rd%2C+Samta+Colony%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Star+Fitness%2C+Samta+Colony+Main+Rd%2C+Samta+Colony%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Star+Fitness%2C+Samta+Colony+Main+Rd%2C+Samta+Colony%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/star-fitness/index.html"
  },
  {
   "slug": "arsenal-fitness",
@@ -906,6 +984,8 @@
   "reviews": "46",
   "address": "F-11, Geetanjali Colony, Shankar Nagar, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/917509390555?text=Hi+ARSENAL+FITNESS%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Shankar Nagar",
   "about": "ARSENAL FITNESS is at F-11, Geetanjali Colony in Shankar Nagar. A review mentions air conditioning, exercise machines and a personal trainer.",
   "highlights": [
@@ -931,7 +1011,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ARSENAL+FITNESS%2C+F-11%2C+Geetanjali+Colony%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=ARSENAL+FITNESS%2C+F-11%2C+Geetanjali+Colony%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=ARSENAL+FITNESS%2C+F-11%2C+Geetanjali+Colony%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/arsenal-fitness/index.html"
  },
  {
   "slug": "fitness-villa",
@@ -940,6 +1021,8 @@
   "reviews": "34",
   "address": "Hirapur Rd, above Tanu Medicose, near Under bridge, Parmanand Nagar, Mohba Bazar, Raipur, Chhattisgarh 492099",
   "status": "Instagram only",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919244959009?text=Hi+Fitness+Villa%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Mohba Bazar",
   "about": "Fitness Villa is on Hirapur Road, above Tanu Medicose near the underbridge in Parmanand Nagar, Mohba Bazar. Reviews mention the gym equipment and trainers. Google Maps lists wheelchair access for the car park and entrance.",
   "highlights": [
@@ -965,7 +1048,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fitness+Villa%2C+Hirapur+Rd%2C+above+Tanu+Medicose%2C+near+Under+bridge%2C+Parmanand+Nagar%2C+Mohba+Bazar%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Fitness+Villa%2C+Hirapur+Rd%2C+above+Tanu+Medicose%2C+near+Under+bridge%2C+Parmanand+Nagar%2C+Mohba+Bazar%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Fitness+Villa%2C+Hirapur+Rd%2C+above+Tanu+Medicose%2C+near+Under+bridge%2C+Parmanand+Nagar%2C+Mohba+Bazar%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur&output=embed",
+  "standalonePath": "websites/fitness-villa/index.html"
  },
  {
   "slug": "hammer-fitness",
@@ -974,6 +1058,8 @@
   "reviews": "28",
   "address": "the front of gurunanak hall, Shyam Nagar, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Shyam Nagar",
   "about": "Hammer Fitness is in front of Gurunanak Hall in Shyam Nagar. Reviews mention the trainers, gym equipment and a Zumba instructor.",
   "highlights": [
@@ -999,7 +1085,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hammer+Fitness%2C+the+front+of+gurunanak+hall%2C+Shyam+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Hammer+Fitness%2C+the+front+of+gurunanak+hall%2C+Shyam+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Hammer+Fitness%2C+the+front+of+gurunanak+hall%2C+Shyam+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/hammer-fitness/index.html"
  },
  {
   "slug": "ak-fitness-gym",
@@ -1008,6 +1095,8 @@
   "reviews": "26",
   "address": "Indraprasth phase 2, opposite Filter plant, indraprasth, Raipur, Chhattisgarh 492013",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Indraprasth",
   "about": "AK Fitness Gym is in Indraprasth Phase 2, opposite the Filter Plant. A reviewer mentions separate cardio and strength areas, machines and trainers.",
   "highlights": [
@@ -1033,7 +1122,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=AK+Fitness+Gym%2C+Indraprasth+phase+2%2C+opposite+Filter+plant%2C+indraprasth%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=AK+Fitness+Gym%2C+Indraprasth+phase+2%2C+opposite+Filter+plant%2C+indraprasth%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=AK+Fitness+Gym%2C+Indraprasth+phase+2%2C+opposite+Filter+plant%2C+indraprasth%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/ak-fitness-gym/index.html"
  },
  {
   "slug": "royal-fitness",
@@ -1042,6 +1132,8 @@
   "reviews": "26",
   "address": "Saddu, housing bord colony, Sector 1, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Saddu",
   "about": "Royal Fitness is in Saddu, Housing Board Colony, Sector 1. A review mentions a professional trainer and essential machines.",
   "highlights": [
@@ -1066,7 +1158,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=royal+fitness%2C+Saddu%2C+housing+bord+colony%2C+Sector+1%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=royal+fitness%2C+Saddu%2C+housing+bord+colony%2C+Sector+1%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=royal+fitness%2C+Saddu%2C+housing+bord+colony%2C+Sector+1%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/royal-fitness/index.html"
  },
  {
   "slug": "sky-fit-gym",
@@ -1075,6 +1168,8 @@
   "reviews": "17",
   "address": "Gate No.1, 4th Floor, Gagan Regency, Great Eastern Rd, opp. AIIMS, Tatibandh, Raipur, Chhattisgarh 492099",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Tatibandh",
   "about": "Sky Fit Gym is on the fourth floor of Gagan Regency, opposite AIIMS on Great Eastern Road in Tatibandh. Reviews mention Zumba and yoga, and the listing is marked good for kids.",
   "highlights": [
@@ -1100,7 +1195,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sky+Fit+Gym%2C+Gate+No.1%2C+4th+Floor%2C+Gagan+Regency%2C+Great+Eastern+Rd%2C+opp.+AIIMS%2C+Tatibandh%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Sky+Fit+Gym%2C+Gate+No.1%2C+4th+Floor%2C+Gagan+Regency%2C+Great+Eastern+Rd%2C+opp.+AIIMS%2C+Tatibandh%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Sky+Fit+Gym%2C+Gate+No.1%2C+4th+Floor%2C+Gagan+Regency%2C+Great+Eastern+Rd%2C+opp.+AIIMS%2C+Tatibandh%2C+Raipur%2C+Chhattisgarh+492099%2C+Raipur&output=embed",
+  "standalonePath": "websites/sky-fit-gym/index.html"
  },
  {
   "slug": "oasis-fitness-centre",
@@ -1109,6 +1205,8 @@
   "reviews": "18",
   "address": "Shyam Pride, Chowk, Shikshak Colony, Daganiya, Sunder Nagar, Raipur, Chhattisgarh 492013",
   "status": "No website",
+  "whatsapp": "Not listed",
+  "whatsappUrl": "",
   "area": "Sunder Nagar",
   "about": "Oasis Fitness Centre is at Shyam Pride Chowk in Shikshak Colony, Daganiya, Sunder Nagar. Reviews mention the trainers. Google Maps lists wheelchair access for the car park, entrance and seating.",
   "highlights": [
@@ -1133,7 +1231,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Oasis+Fitness+Centre%2C+Shyam+Pride%2C+Chowk%2C+Shikshak+Colony%2C+Daganiya%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Oasis+Fitness+Centre%2C+Shyam+Pride%2C+Chowk%2C+Shikshak+Colony%2C+Daganiya%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Oasis+Fitness+Centre%2C+Shyam+Pride%2C+Chowk%2C+Shikshak+Colony%2C+Daganiya%2C+Sunder+Nagar%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/oasis-fitness-centre/index.html"
  },
  {
   "slug": "fitness-5-raipur",
@@ -1142,6 +1241,8 @@
   "reviews": "13",
   "address": "Shop No. 106, 1st Floor, Ask Business Triangle/ABT, inside Wallfort City, Bhatagaon, Raipur, Chhattisgarh 492013",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919179350200?text=Hi+Fitness+5+Raipur%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Bhatagaon",
   "about": "Fitness 5 Raipur is in Shop 106 on the first floor of Ask Business Triangle (ABT) inside Wallfort City, Bhatagaon. It offers yoga, Zumba, meditation, kids' yoga, personal training and weight-loss programmes. Trustlist lists timings as Mon–Sat 9:00 AM–6:00 PM, closed on Sunday; call +91 91793 50200 to confirm.",
   "highlights": [
@@ -1170,7 +1271,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fitness+5+Raipur%2C+Shop+No.+106%2C+1st+Floor%2C+Ask+Business+Triangle%2FABT%2C+inside+Wallfort+City%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Fitness+5+Raipur%2C+Shop+No.+106%2C+1st+Floor%2C+Ask+Business+Triangle%2FABT%2C+inside+Wallfort+City%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Fitness+5+Raipur%2C+Shop+No.+106%2C+1st+Floor%2C+Ask+Business+Triangle%2FABT%2C+inside+Wallfort+City%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/fitness-5-raipur/index.html"
  },
  {
   "slug": "spark-fitness",
@@ -1179,6 +1281,8 @@
   "reviews": "428",
   "address": "3rd Floor, Chandra planet, Ring Road No. 1, near Ashoka millenium, Priyadarshini Nagar Colony, Gurumukh Singh Nagar, Raipur, Tikrapara, Chhattisgarh 492001",
   "status": "Facebook only",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Tikrapara",
   "about": "Spark Fitness is on the third floor of Chandra Planet on Ring Road No. 1, near Ashoka Millennium in Priyadarshini Nagar Colony. Its social pages list strength training and cardio.",
   "highlights": [
@@ -1203,7 +1307,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Spark+Fitness%2C+3rd+Floor%2C+Chandra+planet%2C+Ring+Road+No.+1%2C+near+Ashoka+millenium%2C+Priyadarshini+Nagar+Colony%2C+Gurumukh+Singh+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Spark+Fitness%2C+3rd+Floor%2C+Chandra+planet%2C+Ring+Road+No.+1%2C+near+Ashoka+millenium%2C+Priyadarshini+Nagar+Colony%2C+Gurumukh+Singh+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Spark+Fitness%2C+3rd+Floor%2C+Chandra+planet%2C+Ring+Road+No.+1%2C+near+Ashoka+millenium%2C+Priyadarshini+Nagar+Colony%2C+Gurumukh+Singh+Nagar%2C+Raipur%2C+Tikrapara%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/spark-fitness/index.html"
  },
  {
   "slug": "lifestyle-fitness",
@@ -1212,6 +1317,8 @@
   "reviews": "107",
   "address": "3rd floor, shyaam plaza, Pandri, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Pandri",
   "about": "LifeStyle Fitness is on the third floor of Shyaam Plaza in Pandri. Its Instagram lists gym, yoga, Zumba, functional training, kids' fitness and personal training.",
   "highlights": [
@@ -1240,7 +1347,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=LifeStyle+Fitness%2C+3rd+floor%2C+shyaam+plaza%2C+Pandri%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=LifeStyle+Fitness%2C+3rd+floor%2C+shyaam+plaza%2C+Pandri%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=LifeStyle+Fitness%2C+3rd+floor%2C+shyaam+plaza%2C+Pandri%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/lifestyle-fitness/index.html"
  },
  {
   "slug": "x-tream-fitness-gym",
@@ -1249,6 +1357,8 @@
   "reviews": "60",
   "address": "near Subham K-Mart, Hanuman Nagar, Krishna Nagar, Santoshi Nagar, Raipur, Mathpurena, Chhattisgarh 492015",
   "status": "No website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/918815589882?text=Hi+X-tream+fitness+%26+Gym%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Mathpurena",
   "about": "X-tream Fitness & Gym is near Subham K-Mart in Hanuman Nagar, Krishna Nagar, Santoshi Nagar, Mathpurena. FITPASS lists gym workouts with weights and machines.",
   "highlights": [
@@ -1273,7 +1383,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=X-tream+fitness+%26+Gym%2C+near+Subham+K-Mart%2C+Hanuman+Nagar%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Mathpurena%2C+Chhattisgarh+492015%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=X-tream+fitness+%26+Gym%2C+near+Subham+K-Mart%2C+Hanuman+Nagar%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Mathpurena%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=X-tream+fitness+%26+Gym%2C+near+Subham+K-Mart%2C+Hanuman+Nagar%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Mathpurena%2C+Chhattisgarh+492015%2C+Raipur&output=embed",
+  "standalonePath": "websites/x-tream-fitness-gym/index.html"
  },
  {
   "slug": "thakre-s-gym-fitness-center",
@@ -1282,6 +1393,8 @@
   "reviews": "5",
   "address": "above Revive Saloon, in front of Jyoti Maa'm study circle, Avanti Vihar, Shankar Nagar, Raipur, Chhattisgarh 492004",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Avanti Vihar, Shankar Nagar",
   "about": "Thakre's Gym & Fitness Center is above Revive Saloon, in front of Jyoti Maa'm Study Circle in Avanti Vihar, Shankar Nagar. Google Maps marks this listing as temporarily closed. No opening hours or service list are published online. Call +91 80855 45676 to confirm.",
   "highlights": [
@@ -1297,7 +1410,8 @@
   "note": "Google Maps marks this gym as temporarily closed.",
   "badge": "Temporarily closed",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Thakre%27s+Gym+%26+Fitness+Center%2C+above+Revive+Saloon%2C+in+front+of+Jyoti+Maa%27m+study+circle%2C+Avanti+Vihar%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492004%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Thakre%27s+Gym+%26+Fitness+Center%2C+above+Revive+Saloon%2C+in+front+of+Jyoti+Maa%27m+study+circle%2C+Avanti+Vihar%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492004%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Thakre%27s+Gym+%26+Fitness+Center%2C+above+Revive+Saloon%2C+in+front+of+Jyoti+Maa%27m+study+circle%2C+Avanti+Vihar%2C+Shankar+Nagar%2C+Raipur%2C+Chhattisgarh+492004%2C+Raipur&output=embed",
+  "standalonePath": "websites/thakre-s-gym-fitness-center/index.html"
  },
  {
   "slug": "gotmefit",
@@ -1306,6 +1420,8 @@
   "reviews": "645",
   "address": "2nd Floor, Ishwari Plaza, Telibandha Main Road, in front of Marine Drive, Moulipara, Telibandha, Raipur, Chhattisgarh 492001",
   "status": "Has website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919713600060?text=Hi+Gotmefit%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Telibandha",
   "about": "Gotmefit is on the second floor of Ishwari Plaza on Telibandha Main Road, opposite Marine Drive in Telibandha, Raipur. It has its own website at https://www.gotmefit.com/.",
   "highlights": [
@@ -1332,7 +1448,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gotmefit%2C+2nd+Floor%2C+Ishwari+Plaza%2C+Telibandha+Main+Road%2C+in+front+of+Marine+Drive%2C+Moulipara%2C+Telibandha%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Gotmefit%2C+2nd+Floor%2C+Ishwari+Plaza%2C+Telibandha+Main+Road%2C+in+front+of+Marine+Drive%2C+Moulipara%2C+Telibandha%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Gotmefit%2C+2nd+Floor%2C+Ishwari+Plaza%2C+Telibandha+Main+Road%2C+in+front+of+Marine+Drive%2C+Moulipara%2C+Telibandha%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/gotmefit/index.html"
  },
  {
   "slug": "bodsquad",
@@ -1341,6 +1458,8 @@
   "reviews": "55",
   "address": "Akashwani Main Road, Civil Lines, Raipur, Chhattisgarh 492001",
   "status": "Has website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/916262959595?text=Hi+BodSquad%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Civil Lines",
   "about": "BodSquad is on Akashwani Main Road in Civil Lines, Raipur. It has its own website at https://bodsquad.in/.",
   "highlights": [
@@ -1370,7 +1489,8 @@
   "note": "",
   "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=BodSquad%2C+Akashwani+Main+Road%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=BodSquad%2C+Akashwani+Main+Road%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=BodSquad%2C+Akashwani+Main+Road%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/bodsquad/index.html"
  },
  {
   "slug": "saicus-fitness-vip-chowk-branch",
@@ -1379,6 +1499,8 @@
   "reviews": "324",
   "address": "7th Floor, Currency Tower, VIP Chowk, opposite Babylon Tower, Raipur, Chhattisgarh 492001",
   "status": "Has website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "VIP Chowk",
   "about": "Saicus Fitness (VIP Chowk Branch) is on the 7th floor of Currency Tower at VIP Chowk, opposite Babylon Tower, Raipur. It has its own website at https://saicusfitness.com/.",
   "highlights": [
@@ -1409,7 +1531,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Saicus+Fitness+%28VIP+Chowk+Branch%29%2C+7th+Floor%2C+Currency+Tower%2C+VIP+Chowk%2C+opposite+Babylon+Tower%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Saicus+Fitness+%28VIP+Chowk+Branch%29%2C+7th+Floor%2C+Currency+Tower%2C+VIP+Chowk%2C+opposite+Babylon+Tower%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Saicus+Fitness+%28VIP+Chowk+Branch%29%2C+7th+Floor%2C+Currency+Tower%2C+VIP+Chowk%2C+opposite+Babylon+Tower%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/saicus-fitness-vip-chowk-branch/index.html"
  },
  {
   "slug": "strength-zone",
@@ -1418,6 +1541,8 @@
   "reviews": "264",
   "address": "2nd Floor, Tiwari Buildcon Tower, in front of J.K. Telecom, Moti Nagar, Krishna Nagar, Santoshi Nagar, Raipur, Chhattisgarh 492015",
   "status": "Has website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Santoshi Nagar",
   "about": "Strength Zone is on the second floor of Tiwari Buildcon Tower, opposite J.K. Telecom, in Moti Nagar, Krishna Nagar, Santoshi Nagar, Raipur. It has its own website at https://strengthzonegym.com/.",
   "highlights": [
@@ -1443,7 +1568,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Strength+zone%2C+2nd+Floor%2C+Tiwari+Buildcon+Tower%2C+in+front+of+J.K.+Telecom%2C+Moti+Nagar%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Strength+zone%2C+2nd+Floor%2C+Tiwari+Buildcon+Tower%2C+in+front+of+J.K.+Telecom%2C+Moti+Nagar%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Strength+zone%2C+2nd+Floor%2C+Tiwari+Buildcon+Tower%2C+in+front+of+J.K.+Telecom%2C+Moti+Nagar%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed",
+  "standalonePath": "websites/strength-zone/index.html"
  },
  {
   "slug": "a11-fitness",
@@ -1452,6 +1578,8 @@
   "reviews": "386",
   "address": "Moti Nagar Main Road, beside Indian Oil Petrol Pump, Santoshi Nagar, Raipur, Chhattisgarh 492015",
   "status": "Has website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Santoshi Nagar",
   "about": "A11 Fitness is on Moti Nagar Main Road, beside the Indian Oil petrol pump in Santoshi Nagar, Raipur. It has its own website at https://a11.fitness/.",
   "highlights": [],
@@ -1473,7 +1601,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=A11+FITNESS%2C+Moti+Nagar+Main+Road%2C+beside+Indian+Oil+Petrol+Pump%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=A11+FITNESS%2C+Moti+Nagar+Main+Road%2C+beside+Indian+Oil+Petrol+Pump%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=A11+FITNESS%2C+Moti+Nagar+Main+Road%2C+beside+Indian+Oil+Petrol+Pump%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed",
+  "standalonePath": "websites/a11-fitness/index.html"
  },
  {
   "slug": "rush-fitness-raipur",
@@ -1482,6 +1611,8 @@
   "reviews": "20",
   "address": "2nd floor, C53, Shailendra Nagar, Raipur, Chhattisgarh 492001",
   "status": "Has website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919109996526?text=Hi+Rush+Fitness+%7C+Raipur%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Shailendra Nagar",
   "about": "Rush Fitness is on the second floor at C53 in Shailendra Nagar, Raipur. It has its own website at https://rushfitness.in/.",
   "highlights": [
@@ -1508,7 +1639,8 @@
   "note": "",
   "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rush+Fitness+%7C+Raipur%2C+2nd+floor%2C+C53%2C+Shailendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Rush+Fitness+%7C+Raipur%2C+2nd+floor%2C+C53%2C+Shailendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Rush+Fitness+%7C+Raipur%2C+2nd+floor%2C+C53%2C+Shailendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/rush-fitness-raipur/index.html"
  },
  {
   "slug": "kris-gethin-gyms-raipur",
@@ -1517,6 +1649,8 @@
   "reviews": "215",
   "address": "6th Floor, Pithalia Plaza, Fafadih, Raipur, Chhattisgarh 492001",
   "status": "Has website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/918224872222?text=Hi+KRIS+GETHIN+GYMS+-+RAIPUR%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Fafadih",
   "about": "Kris Gethin Gyms Raipur is on the 6th floor of Pithalia Plaza in Fafadih, Raipur. It has its own website at https://gethingyms.com/raipur/.",
   "highlights": [
@@ -1546,7 +1680,8 @@
   "note": "",
   "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=KRIS+GETHIN+GYMS+-+RAIPUR%2C+6th+Floor%2C+Pithalia+Plaza%2C+Fafadih%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=KRIS+GETHIN+GYMS+-+RAIPUR%2C+6th+Floor%2C+Pithalia+Plaza%2C+Fafadih%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=KRIS+GETHIN+GYMS+-+RAIPUR%2C+6th+Floor%2C+Pithalia+Plaza%2C+Fafadih%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/kris-gethin-gyms-raipur/index.html"
  },
  {
   "slug": "gear-up-fitness-centre",
@@ -1555,6 +1690,8 @@
   "reviews": "649",
   "address": "SH 9, Dubey Colony, Mowa, Raipur, Chhattisgarh 492014",
   "status": "Has website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Mowa",
   "about": "Gear Up Fitness Centre is on SH 9 in Dubey Colony, Mowa, Raipur. It has its own website at https://gearupfitness.co.in/.",
   "highlights": [
@@ -1588,7 +1725,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gear+Up+Fitness+Centre%2C+SH+9%2C+Dubey+Colony%2C+Mowa%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Gear+Up+Fitness+Centre%2C+SH+9%2C+Dubey+Colony%2C+Mowa%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Gear+Up+Fitness+Centre%2C+SH+9%2C+Dubey+Colony%2C+Mowa%2C+Raipur%2C+Chhattisgarh+492014%2C+Raipur&output=embed",
+  "standalonePath": "websites/gear-up-fitness-centre/index.html"
  },
  {
   "slug": "chakra-athletica-raipur",
@@ -1597,6 +1735,8 @@
   "reviews": "22",
   "address": "Currency Tower, VIP Road, Vishal Nagar, Raipur, Chhattisgarh 492001",
   "status": "Has website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/919755661135?text=Hi+Chakra+Athletica+Raipur%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "VIP Road",
   "about": "Chakra Athletica Raipur is at Currency Tower on VIP Road in Vishal Nagar, Raipur. It has its own website at https://chakraathletica.com/.",
   "highlights": [
@@ -1629,7 +1769,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chakra+Athletica+Raipur%2C+Currency+Tower%2C+VIP+Road%2C+Vishal+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Chakra+Athletica+Raipur%2C+Currency+Tower%2C+VIP+Road%2C+Vishal+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Chakra+Athletica+Raipur%2C+Currency+Tower%2C+VIP+Road%2C+Vishal+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/chakra-athletica-raipur/index.html"
  },
  {
   "slug": "bodyfid-fitness-center",
@@ -1638,6 +1779,8 @@
   "reviews": "298",
   "address": "Krishna Nagar, Santoshi Nagar, Raipur, Chhattisgarh 492015",
   "status": "Has website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Santoshi Nagar",
   "about": "BODYFID Fitness Center is in Krishna Nagar, Santoshi Nagar, Raipur. It has its own website at https://bodyfid.com/.",
   "highlights": [
@@ -1670,7 +1813,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=BODYFID+FITNESS+CENTER%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=BODYFID+FITNESS+CENTER%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=BODYFID+FITNESS+CENTER%2C+Krishna+Nagar%2C+Santoshi+Nagar%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed",
+  "standalonePath": "websites/bodyfid-fitness-center/index.html"
  },
  {
   "slug": "my-28-gym",
@@ -1679,6 +1823,8 @@
   "reviews": "54",
   "address": "3rd floor, Anantra Mart Building, Bhatagaon, Raipur, Chhattisgarh 492013",
   "status": "Has website",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/917697082028?text=Hi+MY-28+GYM%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Bhatagaon",
   "about": "MY-28 GYM is on the third floor of Anantra Mart Building in Bhatagaon, Raipur. It has its own website at https://my28gym.com/.",
   "highlights": [
@@ -1709,7 +1855,8 @@
   "note": "",
   "badge": "Open 7 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MY-28+GYM%2C+3rd+floor%2C+Anantra+Mart+Building%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=MY-28+GYM%2C+3rd+floor%2C+Anantra+Mart+Building%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=MY-28+GYM%2C+3rd+floor%2C+Anantra+Mart+Building%2C+Bhatagaon%2C+Raipur%2C+Chhattisgarh+492013%2C+Raipur&output=embed",
+  "standalonePath": "websites/my-28-gym/index.html"
  },
  {
   "slug": "rajput-fitness-kamal-vihar",
@@ -1718,6 +1865,8 @@
   "reviews": "128",
   "address": "C-16, near Varn Office, Kamal Vihar, Sector 9, Sector 8 A, Raipur, Chhattisgarh 492015",
   "status": "Instagram only",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/917389913053?text=Hi+Rajput+fitness+-+Kamal+Vihar%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "Kamal Vihar",
   "about": "Rajput Fitness is at C-16 near Varn Office in Kamal Vihar, Sector 9, Raipur. It shares updates on Instagram at https://www.instagram.com/rajputfitness_india/.",
   "highlights": [
@@ -1744,7 +1893,8 @@
   "note": "",
   "badge": "Open daily",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rajput+fitness+-+Kamal+Vihar%2C+C-16%2C+near+Varn+Office%2C+Kamal+Vihar%2C+Sector+9%2C+Sector+8+A%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=Rajput+fitness+-+Kamal+Vihar%2C+C-16%2C+near+Varn+Office%2C+Kamal+Vihar%2C+Sector+9%2C+Sector+8+A%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=Rajput+fitness+-+Kamal+Vihar%2C+C-16%2C+near+Varn+Office%2C+Kamal+Vihar%2C+Sector+9%2C+Sector+8+A%2C+Raipur%2C+Chhattisgarh+492015%2C+Raipur&output=embed",
+  "standalonePath": "websites/rajput-fitness-kamal-vihar/index.html"
  },
  {
   "slug": "energym-fitness",
@@ -1753,6 +1903,8 @@
   "reviews": "72",
   "address": "Ashok Chambers, New Rajendra Nagar, Raipur, Chhattisgarh 492001",
   "status": "Instagram only",
+  "whatsapp": "Yes",
+  "whatsappUrl": "https://wa.me/917000170850?text=Hi+ENERGYM+Fitness%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.",
   "area": "New Rajendra Nagar",
   "about": "ENERGYM Fitness is at Ashok Chambers in New Rajendra Nagar, Raipur. It shares updates on Instagram at https://www.instagram.com/energymfd/.",
   "highlights": [
@@ -1779,7 +1931,8 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ENERGYM+Fitness%2C+Ashok+Chambers%2C+New+Rajendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=ENERGYM+Fitness%2C+Ashok+Chambers%2C+New+Rajendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=ENERGYM+Fitness%2C+Ashok+Chambers%2C+New+Rajendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/energym-fitness/index.html"
  },
  {
   "slug": "v45-fitness-club",
@@ -1788,6 +1941,8 @@
   "reviews": "255",
   "address": "Arihant Complex, Priyadarshini Nagar, Priyadarshini Nagar Colony, Pachpedi Naka, Raipur, Chhattisgarh 492001",
   "status": "No website",
+  "whatsapp": "No",
+  "whatsappUrl": "",
   "area": "Pachpedi Naka",
   "about": "V45 Fitness Club is at Arihant Complex in Priyadarshini Nagar Colony, Pachpedi Naka, Raipur.",
   "highlights": [
@@ -1816,6 +1971,7 @@
   "note": "",
   "badge": "Open 6 days",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=V45+Fitness+Club%2C+Arihant+Complex%2C+Priyadarshini+Nagar%2C+Priyadarshini+Nagar+Colony%2C+Pachpedi+Naka%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur",
-  "embedUrl": "https://www.google.com/maps?q=V45+Fitness+Club%2C+Arihant+Complex%2C+Priyadarshini+Nagar%2C+Priyadarshini+Nagar+Colony%2C+Pachpedi+Naka%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed"
+  "embedUrl": "https://www.google.com/maps?q=V45+Fitness+Club%2C+Arihant+Complex%2C+Priyadarshini+Nagar%2C+Priyadarshini+Nagar+Colony%2C+Pachpedi+Naka%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&output=embed",
+  "standalonePath": "websites/v45-fitness-club/index.html"
  }
 ]

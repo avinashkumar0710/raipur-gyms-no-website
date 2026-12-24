@@ -1,6 +1,9 @@
-name: Rebuild gym website
+name: Daily build & upload gym websites
 
 on:
+  schedule:
+    # Runs every day at 01:30 UTC (07:00 AM IST)
+    - cron: '30 1 * * *'
   push:
     branches:
       - main
@@ -9,10 +12,22 @@ on:
       - gym_details.json
       - gym_details_extra.json
       - generate_sites.py
+      - publish_gym_repos.py
       - style.css
       - app.js
       - .github/workflows/rebuild-site.yml
   workflow_dispatch:
+    inputs:
+      publish_individual_repos:
+        description: "Also create/update a separate GitHub repo for each gym (requires GH_PAT secret)"
+        required: false
+        default: false
+        type: boolean
+      daily_repo_limit:
+        description: "Max new gym repos to create per run (0 = all)"
+        required: false
+        default: "0"
+        type: string
 
 permissions:
   contents: write
@@ -51,30 +66,49 @@ jobs:
               os.remove('gym_details_extra.json')
           EOF
 
-      - name: Make the gym pages
+      - name: Generate websites for every gym
         run: python generate_sites.py
 
-      - name: Copy pages to the site root
+      - name: Copy generated websites to the site root
         run: |
           set -e
           find . -maxdepth 1 -type f -name '*.html' -delete
+          rm -rf websites
           cp sites/*.html .
           cp sites/gyms.json .
+          cp sites/sitemap.xml .
+          cp -r sites/websites .
+          touch .nojekyll
           rm -rf sites
 
-      - name: Commit and push if anything changed
+      - name: Optionally publish standalone GitHub repos for each gym
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          PUBLISH_FLAG: ${{ github.event.inputs.publish_individual_repos || 'true' }}
+          REPO_LIMIT: ${{ github.event.inputs.daily_repo_limit || '0' }}
+        run: |
+          if [ -n "$GH_PAT" ] && [ "$PUBLISH_FLAG" = "true" ]; then
+            python publish_gym_repos.py --limit "$REPO_LIMIT"
+          else
+            echo "GH_PAT secret not set or individual repo publishing disabled; all standalone gym websites are still built and uploaded inside websites/<slug>/ in this repo."
+          fi
+
+      - name: Commit and push to GitHub if anything changed
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html' gyms.json gym_details.json
+          git add -A -- '*.html' websites gyms.json sitemap.xml gym_details.json .nojekyll
+          if [ -e published_repos.json ]; then
+            git add -A -- published_repos.json
+          fi
           if git ls-files --error-unmatch gym_details_extra.json >/dev/null 2>&1 || [ -e gym_details_extra.json ]; then
             git add -A -- gym_details_extra.json
           fi
           if git diff --cached --quiet; then
             echo "No changes to publish."
           else
-            git commit -m "Auto-build gym pages"
+            git commit -m "Auto-build daily gym websites"
             for i in 1 2 3; do
               if git pull --rebase origin main && git push; then
                 exit 0
