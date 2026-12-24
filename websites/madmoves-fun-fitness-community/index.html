@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MADMOvES - Fun Fitness Community | Fitness &amp; Gym in Civil Lines, Raipur</title>
+  <meta name="description" content="MADMOvES - Fun Fitness Community in Civil Lines, Raipur. Rated 4.9/5 on Google Maps (226 reviews). Address, timings, contact number and facilities." />
+  <meta property="og:title" content="MADMOvES - Fun Fitness Community | Fitness &amp; Gym in Civil Lines, Raipur" />
+  <meta property="og:description" content="MADMOvES - Fun Fitness Community in Civil Lines, Raipur. Rated 4.9/5 on Google Maps (226 reviews). Address, timings, contact number and facilities." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ExerciseGym", "name": "MADMOvES - Fun Fitness Community", "description": "MADMOvES is a fun fitness community at 1, Jalvihar Colony Road, opposite Rotary Club in Civil Lines. It offers a mix of yoga, calisthenics and boxing, and is also listed for Pilates, dance and gymnastics.", "address": {"@type": "PostalAddress", "streetAddress": "1, Jalvihar Colony Rd, opp. Rotary Club, Civil Lines, Raipur, Chhattisgarh 492001", "addressLocality": "Raipur", "addressRegion": "Chhattisgarh", "addressCountry": "IN"}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "226"}, "telephone": "+91 88811 19255", "openingHours": ["Mon–Sat 6:00–10:00 AM, 5:00–8:00 PM", "Sun Closed"]}</script>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-alt: #12151d;
+      --card: #181c26;
+      --text: #f4f6fa;
+      --muted: #a6adbb;
+      --accent: #ff6a3d;
+      --accent-2: #ffb347;
+      --cta-text: #1a0f08;
+      --border: #252b3b;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 13, 18, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+    .brand {
+      font-weight: 800; font-size: 1.08rem; color: var(--text); text-decoration: none;
+      letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 10px;
+      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links { display: none; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--cta-text); }
+    .btn-whatsapp { background: #25d366; color: #052010; }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--muted); }
+    .btn-sm { padding: 9px 16px; font-size: 0.86rem; flex-shrink: 0; }
+
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent),
+        radial-gradient(700px 380px at 10% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.3fr 0.95fr; align-items: center; } }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: 2px; font-size: 0.76rem; font-weight: 700;
+      color: var(--accent); margin: 0 0 14px;
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.08; margin: 0 0 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 1.06rem; max-width: 580px; margin: 0 0 28px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    .stat-pill strong { display: block; font-size: 1.35rem; font-weight: 800; color: var(--text); }
+    .stat-pill span { color: var(--muted); font-size: 0.82rem; }
+
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; position: relative; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero-card h3 { margin: 0 0 10px; font-size: 1.25rem; }
+    .hero-card p { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+    .hero-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .notice {
+      margin-top: 22px; padding: 14px 18px; border-radius: 12px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      color: #ffe3d8; font-size: 0.94rem;
+    }
+
+    .section { padding: 64px 0; }
+    .section-alt { background: var(--bg-alt); }
+    h2 { font-size: 1.85rem; margin: 0 0 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 36px; }
+    @media (min-width: 860px) { .two-col { grid-template-columns: 1fr 1fr; } }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
+
+    .feature-list { list-style: none; padding: 0; margin: 0; }
+    .feature-list li {
+      padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-list li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table th, .hours-table td {
+      text-align: left; padding: 13px 10px; border-bottom: 1px solid var(--border); font-size: 0.96rem;
+    }
+    .hours-table tr:last-child th, .hours-table tr:last-child td { border-bottom: none; }
+    .hours-table th { color: var(--muted); font-weight: 600; width: 38%; }
+    .muted { color: var(--muted); }
+
+    .map-box {
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+      height: clamp(260px, 40vw, 400px); background: var(--card);
+    }
+    .map-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .social-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-social {
+      display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px;
+      text-decoration: none; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-social.instagram { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); border-color: transparent; color: #fff; }
+    .btn-social.facebook { background: #1877f2; border-color: transparent; color: #fff; }
+
+    .site-footer {
+      border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.86rem;
+    }
+    .site-footer p { margin: 6px 0; }
+    .site-footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="brand-dot"></span>MADMOvES - Fun Fitness Community</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Location</a>
+        <a href="#contact">Contact</a>
+        <a href="../../index.html">All Raipur Gyms</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="tel:+918881119255">Call Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Civil Lines &middot; Raipur, Chhattisgarh</p>
+          <h1>MADMOvES - Fun Fitness Community</h1>
+          <p class="lead">MADMOvES is a fun fitness community at 1, Jalvihar Colony Road, opposite Rotary Club in Civil Lines. It offers a mix of yoga, calisthenics and boxing, and is also listed for Pilates, dance and gymnastics.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+918881119255">Call +91 88811 19255</a>
+            <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/918881119255?text=Hi+MADMOvES+-+Fun+Fitness+Community%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.">WhatsApp Chat</a>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=MADMOvES+-+Fun+Fitness+Community%2C+1%2C+Jalvihar+Colony+Rd%2C+opp.+Rotary+Club%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur">Get directions</a>
+          </div>
+          <div class="stats">
+            <div class="stat-pill"><strong>&#9733; 4.9</strong><span>Google rating</span></div>
+            <div class="stat-pill"><strong>226+</strong><span>Reviews</span></div>
+            <div class="stat-pill"><strong>6 days</strong><span>Opening days</span></div>
+            
+          </div>
+          
+        </div>
+        <aside class="hero-card">
+          <div class="badge">Open 6 days</div>
+          <h3>MADMOvES - Fun Fitness Community</h3>
+          <p>1, Jalvihar Colony Rd, opp. Rotary Club, Civil Lines, Raipur, Chhattisgarh 492001</p>
+          <p><strong>Phone:</strong> <a href="tel:+918881119255">+91 88811 19255</a></p>
+          <p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=MADMOvES+-+Fun+Fitness+Community%2C+1%2C+Jalvihar+Colony+Rd%2C+opp.+Rotary+Club%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur">Open in Google Maps &rarr;</a></p>
+          <div class="social-row"><a class="btn-social instagram" href="https://www.instagram.com/madmoves.tfs" target="_blank" rel="noopener">Instagram</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+      <div class="container two-col">
+        <div class="panel">
+          <h2>About MADMOvES - Fun Fitness Community</h2>
+          <p>MADMOvES is a fun fitness community at 1, Jalvihar Colony Road, opposite Rotary Club in Civil Lines. It offers a mix of yoga, calisthenics and boxing, and is also listed for Pilates, dance and gymnastics.</p>
+          <p class="muted"><strong>Area:</strong> Civil Lines, Raipur</p>
+          <p class="muted"><strong>Address:</strong> 1, Jalvihar Colony Rd, opp. Rotary Club, Civil Lines, Raipur, Chhattisgarh 492001</p>
+          
+        </div>
+        <div id="facilities" class="panel">
+          <h2>Services &amp; Facilities</h2>
+          <ul class="feature-list"><li>Yoga and meditation</li><li>Calisthenics</li><li>Boxing</li><li>Pilates, dance and gymnastics</li><li>Personal training</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" class="section">
+      <div class="container">
+        <div class="panel">
+          <h2>Opening Hours</h2>
+          <table class="hours-table"><tbody><tr><th>Mon–Sat</th><td>6:00–10:00 AM, 5:00–8:00 PM</td></tr><tr><th>Sun</th><td>Closed</td></tr></tbody></table>
+          <p class="muted" style="margin-top:16px;">Confirm current batch timings and holiday schedules directly with MADMOvES - Fun Fitness Community.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="section section-alt">
+      <div class="container">
+        <h2>Location Map</h2>
+        <div class="map-box">
+          <iframe title="Map of MADMOvES - Fun Fitness Community" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=MADMOvES+-+Fun+Fitness+Community%2C+1%2C+Jalvihar+Colony+Rd%2C+opp.+Rotary+Club%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="panel">
+          <h2>Visit or Contact MADMOvES - Fun Fitness Community</h2>
+          <p><strong>Address:</strong><br />1, Jalvihar Colony Rd, opp. Rotary Club, Civil Lines, Raipur, Chhattisgarh 492001</p>
+          <p><strong>Phone:</strong><br /><a href="tel:+918881119255">+91 88811 19255</a></p>
+          <div class="social-row"><a class="btn-social instagram" href="https://www.instagram.com/madmoves.tfs" target="_blank" rel="noopener">Instagram</a></div>
+          <div class="hero-actions" style="margin-top:24px; margin-bottom:0;">
+            <a class="btn btn-primary" href="tel:+918881119255">Call +91 88811 19255</a>
+            <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/918881119255?text=Hi+MADMOvES+-+Fun+Fitness+Community%2C+I+found+your+gym+website+and+would+like+to+know+about+membership+plans+and+timings.">WhatsApp Chat</a>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=MADMOvES+-+Fun+Fitness+Community%2C+1%2C+Jalvihar+Colony+Rd%2C+opp.+Rotary+Club%2C+Civil+Lines%2C+Raipur%2C+Chhattisgarh+492001%2C+Raipur">Directions on Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>MADMOvES - Fun Fitness Community</strong> &middot; Civil Lines, Raipur, Chhattisgarh (2026).</p>
+      <p>Gym information compiled from Google Maps and public listings. Confirm membership fees and timings with the gym.</p>
+      <p><a href="../../index.html">&larr; Browse all Raipur gyms directory</a></p>
+    </div>
+  </footer>
+</body>
+</html>
