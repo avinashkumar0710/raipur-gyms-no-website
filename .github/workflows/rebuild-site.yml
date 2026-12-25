@@ -21,7 +21,7 @@ on:
       publish_individual_repos:
         description: "Also create/update a separate GitHub repo for each gym (requires GH_PAT secret)"
         required: false
-        default: false
+        default: true
         type: boolean
       daily_repo_limit:
         description: "Max new gym repos to create per run (0 = all)"
@@ -84,7 +84,7 @@ jobs:
       - name: Optionally publish standalone GitHub repos for each gym
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
-          PUBLISH_FLAG: ${{ github.event.inputs.publish_individual_repos || 'true' }}
+          PUBLISH_FLAG: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_individual_repos }}
           REPO_LIMIT: ${{ github.event.inputs.daily_repo_limit || '0' }}
         run: |
           if [ -n "$GH_PAT" ] && [ "$PUBLISH_FLAG" = "true" ]; then
