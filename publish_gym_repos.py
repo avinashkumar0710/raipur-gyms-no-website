@@ -4,6 +4,7 @@ import datetime
 import json
 import os
 import subprocess
+import time
 import urllib.error
 import urllib.request
 
@@ -11,6 +12,7 @@ from generate_sites import load_records, render_standalone_site
 
 STATE_PATH = "published_repos.json"
 DEFAULT_OWNER = "avinashkumar0710"
+GENERATOR_MARKER = "<!-- generated-by: raipur-gyms-publisher -->"
 
 # Existing custom-named repos already created by the owner on GitHub
 KNOWN_REPO_ALIASES = {
@@ -18,6 +20,8 @@ KNOWN_REPO_ALIASES = {
     "p1-fitness": "P1fitness",
     "j7-fitness-raipur": "j7fitnewss",
     "saicus-fitness-vip-chowk-branch": "saicus-fitness-raipur",
+    "dev-fitness-gym": "dev-fitness-raipur",
+    "sky-fit-gym": "skyfitgym",
 }
 
 
@@ -35,7 +39,7 @@ def resolve_token():
     return ""
 
 
-def api_request(method, path, token, payload=None):
+def api_request(method, path, token, payload=None, retries=3):
     url = f"https://api.github.com{path}"
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     headers = {
@@ -46,18 +50,28 @@ def api_request(method, path, token, payload=None):
     }
     if data is not None:
         headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = resp.read().decode("utf-8")
-            return resp.status, (json.loads(body) if body else {})
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="replace")
+
+    for attempt in range(retries):
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
-            parsed = json.loads(body) if body else {}
-        except Exception:
-            parsed = {"message": body}
-        return e.code, parsed
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                body = resp.read().decode("utf-8")
+                return resp.status, (json.loads(body) if body else {})
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", errors="replace")
+            try:
+                parsed = json.loads(body) if body else {}
+            except Exception:
+                parsed = {"message": body}
+            if e.code in (429, 500, 502, 503) and attempt + 1 < retries:
+                time.sleep(2 ** attempt)
+                continue
+            return e.code, parsed
+        except urllib.error.URLError:
+            if attempt + 1 < retries:
+                time.sleep(2 ** attempt)
+                continue
+            raise
 
 
 def repo_exists(owner, repo_name, token):
@@ -76,26 +90,47 @@ def create_repo(repo_name, description, homepage, token):
     status, data = api_request("POST", "/user/repos", token, payload)
     if status not in (200, 201):
         raise RuntimeError(f"Failed to create repo {repo_name}: HTTP {status} {data}")
+    time.sleep(1.0)
     return data
+
+
+def is_custom_repo(owner, repo_name, token):
+    for marker_file in ("package.json", "styles.css", "vite.config.ts", "vercel.json", "src"):
+        status, _ = api_request("GET", f"/repos/{owner}/{repo_name}/contents/{marker_file}", token)
+        if status == 200:
+            return True, f"has {marker_file}"
+    idx_status, idx_data = api_request("GET", f"/repos/{owner}/{repo_name}/contents/index.html", token)
+    if idx_status == 200 and isinstance(idx_data, dict):
+        content_b64 = (idx_data.get("content") or "").replace("\n", "")
+        if content_b64:
+            decoded = base64.b64decode(content_b64).decode("utf-8", errors="replace")
+            if GENERATOR_MARKER not in decoded:
+                return True, "has custom index.html"
+    return False, ""
 
 
 def upsert_file(owner, repo_name, path, content_text, message, token):
     encoded = base64.b64encode(content_text.encode("utf-8")).decode("ascii")
-    get_status, existing = api_request("GET", f"/repos/{owner}/{repo_name}/contents/{path}", token)
-    payload = {
-        "message": message,
-        "content": encoded,
-    }
-    if get_status == 200 and isinstance(existing, dict) and existing.get("sha"):
-        existing_b64 = (existing.get("content") or "").replace("\n", "")
-        if existing_b64 == encoded:
-            return False
-        payload["sha"] = existing["sha"]
+    for attempt in range(3):
+        get_status, existing = api_request("GET", f"/repos/{owner}/{repo_name}/contents/{path}", token)
+        payload = {
+            "message": message,
+            "content": encoded,
+        }
+        if get_status == 200 and isinstance(existing, dict) and existing.get("sha"):
+            existing_b64 = (existing.get("content") or "").replace("\n", "")
+            if existing_b64 == encoded:
+                return False
+            payload["sha"] = existing["sha"]
 
-    put_status, put_data = api_request("PUT", f"/repos/{owner}/{repo_name}/contents/{path}", token, payload)
-    if put_status not in (200, 201):
+        put_status, put_data = api_request("PUT", f"/repos/{owner}/{repo_name}/contents/{path}", token, payload)
+        if put_status in (200, 201):
+            return True
+        if put_status in (404, 409) and attempt < 2:
+            time.sleep(1.5 * (attempt + 1))
+            continue
         raise RuntimeError(f"Failed to upload {path} to {owner}/{repo_name}: HTTP {put_status} {put_data}")
-    return True
+    return False
 
 
 def ensure_pages(owner, repo_name, branch, token):
@@ -104,8 +139,9 @@ def ensure_pages(owner, repo_name, branch, token):
         return data.get("html_url") or f"https://{owner}.github.io/{repo_name}/"
     payload = {"source": {"branch": branch, "path": "/"}}
     post_status, post_data = api_request("POST", f"/repos/{owner}/{repo_name}/pages", token, payload)
-    if post_status in (200, 201):
-        return post_data.get("html_url") or f"https://{owner}.github.io/{repo_name}/"
+    if post_status in (200, 201, 409):
+        return (post_data.get("html_url") if isinstance(post_data, dict) else None) or f"https://{owner}.github.io/{repo_name}/"
+    print(f"Warning: could not enable Pages on {owner}/{repo_name}: HTTP {post_status} {post_data}")
     return f"https://{owner}.github.io/{repo_name}/"
 
 
@@ -122,6 +158,11 @@ def make_readme(rec, pages_url):
         f"{price_line}"
         f"- **Google Maps:** {rec['mapsUrl']}\n"
     )
+
+
+def save_state(state):
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
 
 
 def main():
@@ -153,80 +194,81 @@ def main():
     updated_count = 0
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
-    for rec in records:
-        slug = rec["slug"]
-        repo_name = KNOWN_REPO_ALIASES.get(slug, slug)
-        pages_url = f"https://{args.owner}.github.io/{repo_name}/"
+    try:
+        for idx, rec in enumerate(records, start=1):
+            slug = rec["slug"]
+            repo_name = KNOWN_REPO_ALIASES.get(slug, slug)
+            pages_url = f"https://{args.owner}.github.io/{repo_name}/"
 
-        if args.dry_run:
-            print(f"[DRY RUN] Would sync {rec['name']} -> https://github.com/{args.owner}/{repo_name}")
-            continue
+            if args.dry_run:
+                print(f"[DRY RUN] Would sync {rec['name']} -> https://github.com/{args.owner}/{repo_name}")
+                continue
 
-        exists, repo_info = repo_exists(args.owner, repo_name, token)
-        if not exists:
-            if args.limit > 0 and created_count >= args.limit:
-                print(f"Reached daily limit ({args.limit} new repos); stopping.")
-                break
-            desc = f"{rec['name']} - Gym website ({rec['area']}, Raipur)"
-            repo_info = create_repo(repo_name, desc, pages_url, token)
-            created_count += 1
-            print(f"Created repo: {args.owner}/{repo_name}")
-        elif args.only_missing:
+            exists, repo_info = repo_exists(args.owner, repo_name, token)
+            if not exists:
+                if args.limit > 0 and created_count >= args.limit:
+                    print(f"Reached daily limit ({args.limit} new repos); stopping.")
+                    break
+                desc = f"{rec['name']} - Gym website ({rec['area']}, Raipur)"
+                repo_info = create_repo(repo_name, desc, pages_url, token)
+                created_count += 1
+                print(f"Created repo: {args.owner}/{repo_name}")
+            elif args.only_missing:
+                state[slug] = {
+                    "repo": f"{args.owner}/{repo_name}",
+                    "repoUrl": f"https://github.com/{args.owner}/{repo_name}",
+                    "pagesUrl": pages_url,
+                    "updatedAt": state.get(slug, {}).get("updatedAt", now_iso),
+                }
+                continue
+
+            default_branch = (repo_info or {}).get("default_branch") or "main"
+            custom, reason = is_custom_repo(args.owner, repo_name, token)
+            if custom:
+                print(f"Skipped overwriting custom app repo: {args.owner}/{repo_name} ({reason})")
+            else:
+                html_doc = render_standalone_site(rec, include_directory_link=False)
+                changed_html = upsert_file(
+                    args.owner,
+                    repo_name,
+                    "index.html",
+                    html_doc,
+                    f"Update website for {rec['name']}",
+                    token,
+                )
+                changed_readme = upsert_file(
+                    args.owner,
+                    repo_name,
+                    "README.md",
+                    make_readme(rec, pages_url),
+                    f"Update README for {rec['name']}",
+                    token,
+                )
+                changed_nojekyll = upsert_file(
+                    args.owner,
+                    repo_name,
+                    ".nojekyll",
+                    "",
+                    "Add .nojekyll for GitHub Pages",
+                    token,
+                )
+                pages_url = ensure_pages(args.owner, repo_name, default_branch, token)
+                if changed_html or changed_readme or changed_nojekyll:
+                    updated_count += 1
+                    print(f"Uploaded website to https://github.com/{args.owner}/{repo_name} ({pages_url})")
+
             state[slug] = {
                 "repo": f"{args.owner}/{repo_name}",
                 "repoUrl": f"https://github.com/{args.owner}/{repo_name}",
                 "pagesUrl": pages_url,
-                "updatedAt": state.get(slug, {}).get("updatedAt", now_iso),
+                "updatedAt": now_iso,
             }
-            continue
-
-        default_branch = (repo_info or {}).get("default_branch") or "main"
-        # Do not overwrite custom full-stack repos like power_blaze_gym or fit-24-fitness-raipur if they already have package.json
-        pkg_status, _ = api_request("GET", f"/repos/{args.owner}/{repo_name}/contents/package.json", token)
-        if pkg_status == 200:
-            print(f"Skipped overwriting custom app repo: {args.owner}/{repo_name}")
-        else:
-            html_doc = render_standalone_site(rec, include_directory_link=False)
-            changed_html = upsert_file(
-                args.owner,
-                repo_name,
-                "index.html",
-                html_doc,
-                f"Update website for {rec['name']}",
-                token,
-            )
-            changed_readme = upsert_file(
-                args.owner,
-                repo_name,
-                "README.md",
-                make_readme(rec, pages_url),
-                f"Update README for {rec['name']}",
-                token,
-            )
-            changed_nojekyll = upsert_file(
-                args.owner,
-                repo_name,
-                ".nojekyll",
-                "",
-                "Add .nojekyll for GitHub Pages",
-                token,
-            )
-            pages_url = ensure_pages(args.owner, repo_name, default_branch, token)
-            if changed_html or changed_readme or changed_nojekyll:
-                updated_count += 1
-                print(f"Uploaded website to https://github.com/{args.owner}/{repo_name} ({pages_url})")
-
-        state[slug] = {
-            "repo": f"{args.owner}/{repo_name}",
-            "repoUrl": f"https://github.com/{args.owner}/{repo_name}",
-            "pagesUrl": pages_url,
-            "updatedAt": now_iso,
-        }
-
-    if not args.dry_run:
-        with open(STATE_PATH, "w", encoding="utf-8") as f:
-            json.dump(state, f, ensure_ascii=False, indent=2)
-        print(f"Done. Created {created_count} new repos, updated {updated_count} repos. State saved to {STATE_PATH}.")
+            if idx % 10 == 0:
+                save_state(state)
+    finally:
+        if not args.dry_run and state:
+            save_state(state)
+            print(f"Done. Created {created_count} new repos, updated {updated_count} repos. State saved to {STATE_PATH}.")
 
 
 if __name__ == "__main__":
