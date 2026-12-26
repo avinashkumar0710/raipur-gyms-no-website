@@ -303,6 +303,7 @@ def render_standalone_site(rec, include_directory_link=True):
     )
 
     return f'''<!DOCTYPE html>
+<!-- generated-by: raipur-gyms-publisher -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
