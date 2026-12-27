@@ -15,10 +15,14 @@ Automated daily website generator and publisher for gyms in Raipur, Chhattisgarh
 - Any changes are automatically committed and pushed to GitHub (`main`) and deployed to GitHub Pages.
 
 ## Optional: Separate GitHub Repository Per Gym
-If you also want `publish_gym_repos.py` to automatically create/update a separate GitHub repository (`https://github.com/avinashkumar0710/<gym-slug>`) with GitHub Pages enabled for every single gym:
-1. Add a repository secret named `GH_PAT` (a GitHub Personal Access Token with `repo` scope) in **Settings -> Secrets and variables -> Actions**.
-2. Or run locally with `gh` CLI authenticated:
+If you also want `publish_gym_repos.py` to automatically create/update a separate GitHub repository (`https://github.com/avinashkumar0710/<gym-slug>`) with GitHub Pages enabled for every single gym every day:
+1. Create a GitHub Personal Access Token:
+   - **Classic PAT:** select the `repo` scope, **or**
+   - **Fine-grained PAT:** set Repository access to **All repositories** and grant **Administration (Read and write)** + **Contents (Read and write)**.
+2. Add it as a repository secret named `GH_PAT` in **Settings -> Secrets and variables -> Actions** (GitHub Actions' built-in `GITHUB_TOKEN` only has permission for this single repository).
+3. Or run locally with `gh` CLI authenticated:
    ```bash
+   gh auth login
    python3 publish_gym_repos.py
    ```
-   (Use `--limit N` to create at most `N` new repositories per day, or `--dry-run` to preview.)
+   (Use `--limit N` to create at most `N` new repositories per day, `--only-missing` to only create missing repos, or `--dry-run` to preview.)
