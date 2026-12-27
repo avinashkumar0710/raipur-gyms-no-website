@@ -46,6 +46,30 @@ def maps_embed_url(name, address):
     return f"https://www.google.com/maps?q={q}&output=embed"
 
 
+def coord_text(coords):
+    try:
+        return f"{float(coords['lat']):.7f}, {float(coords['lng']):.7f}"
+    except (KeyError, TypeError, ValueError):
+        return ""
+
+
+def maps_link(name, address, coords, place_id):
+    coord = coord_text(coords)
+    if coord:
+        q = quote_plus(coord)
+        if place_id:
+            return f"https://www.google.com/maps/search/?api=1&query={q}&query_place_id={place_id}"
+        return f"https://www.google.com/maps/search/?api=1&query={q}"
+    return maps_search_url(name, address)
+
+
+def maps_embed_for(name, address, coords):
+    coord = coord_text(coords)
+    if coord:
+        return f"https://www.google.com/maps?q={quote_plus(coord)}&output=embed"
+    return maps_embed_url(name, address)
+
+
 def normalize_whatsapp_url(phone, whatsapp_status, gym_name):
     if str(whatsapp_status or '').strip().lower() != 'yes':
         return ""
@@ -118,6 +142,9 @@ def gym_record(gym, details):
     phone = (gym.get('Contact Number') or '').strip() or d.get("phone", "")
     whatsapp = (gym.get('WhatsApp') or '').strip()
     whatsapp_url = normalize_whatsapp_url(phone, whatsapp, name)
+    coords = d.get("coordinates") or {}
+    place_id = d.get("placeId", "")
+    trainer = d.get("trainer", "")
     return {
         "slug": slug,
         "name": name,
@@ -138,8 +165,11 @@ def gym_record(gym, details):
         "facebook": d.get("facebook", ""),
         "note": note,
         "badge": badge_text(note, hours),
-        "mapsUrl": maps_search_url(name, address),
-        "embedUrl": maps_embed_url(name, address),
+        "trainer": trainer,
+        "coordinates": coords,
+        "placeId": place_id,
+        "mapsUrl": maps_link(name, address, coords, place_id),
+        "embedUrl": maps_embed_for(name, address, coords),
         "standalonePath": f"websites/{slug}/index.html",
     }
 
@@ -210,6 +240,10 @@ def render_standalone_site(rec, include_directory_link=True):
     price = rec.get("price", "")
     maps_url = rec["mapsUrl"]
     embed_url = rec["embedUrl"]
+    coords = rec.get("coordinates") or {}
+    place_id = rec.get("placeId", "")
+    trainer = rec.get("trainer", "")
+    coord_value = coord_text(coords)
     theme = pick_theme(slug)
 
     title = f"{name} | Fitness & Gym in {area}, Raipur"
@@ -240,6 +274,13 @@ def render_standalone_site(rec, include_directory_link=True):
         schema_data["telephone"] = phone
     if hours:
         schema_data["openingHours"] = [f"{d} {t}" for d, t in hours]
+    if coord_value:
+        schema_data["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": coords["lat"],
+            "longitude": coords["lng"],
+        }
+        schema_data["hasMap"] = maps_link(name, rec["address"], coords, place_id)
     schema_json = json.dumps(schema_data, ensure_ascii=False).replace("</", "<\\/")
 
     call_btn = (
@@ -523,7 +564,7 @@ def render_standalone_site(rec, include_directory_link=True):
           <p>{esc(rec['about'])}</p>
           <p class="muted"><strong>Area:</strong> {esc(area)}, Raipur</p>
           <p class="muted"><strong>Address:</strong> {esc(rec['address'])}</p>
-          {f'<p class="muted"><strong>Price range:</strong> {esc(price)}</p>' if price else ''}
+          {f'<p class="muted"><strong>Trainer:</strong> {esc(trainer)}</p>' if trainer else ''}{f'<p class="muted"><strong>Price range:</strong> {esc(price)}</p>' if price else ''}
         </div>
         <div id="facilities" class="panel">
           <h2>Services &amp; Facilities</h2>
@@ -547,7 +588,7 @@ def render_standalone_site(rec, include_directory_link=True):
         <h2>Location Map</h2>
         <div class="map-box">
           <iframe title="Map of {esc(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{esc(embed_url)}"></iframe>
-        </div>
+        </div>{f'<p class="muted" style="margin-top:16px;"><strong>Coordinates:</strong> {esc(coord_value)} &middot; <strong>Google Place ID:</strong> {esc(place_id)}</p>' if coord_value else ''}
       </div>
     </section>
 
