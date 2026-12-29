@@ -110,6 +110,8 @@
 
     var socials = '';
     if (g.website) socials += '<a class="btn-social website" href="' + esc(g.website) + '" target="_blank" rel="noopener">Website</a>';
+    if (g.pagesUrl) socials += '<a class="btn-social website" href="' + esc(g.pagesUrl) + '" target="_blank" rel="noopener">GitHub Pages Site</a>';
+    if (g.repoUrl) socials += '<a class="btn-social website" href="' + esc(g.repoUrl) + '" target="_blank" rel="noopener">GitHub Repo</a>';
     if (g.instagram) socials += '<a class="btn-social instagram" href="' + esc(g.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
     if (g.facebook) socials += '<a class="btn-social facebook" href="' + esc(g.facebook) + '" target="_blank" rel="noopener">Facebook</a>';
     var socialHtml = socials ? '<div class="social-row">' + socials + '</div>' : '';
@@ -119,6 +121,9 @@
       : '';
     var mapHeroHtml = embedUrl ? '<section class="map-hero"><div class="container"><div class="map-box">' + mapFrame + '</div></div></section>' : '';
     var price = g.price || '';
+    var repoCardLink = g.repoUrl
+      ? '<p><a class="map-link" target="_blank" rel="noopener" href="' + esc(g.repoUrl) + '">View GitHub repository &rarr;</a></p>'
+      : '';
 
     root.innerHTML =
       '<section class="hero"><div class="container hero-grid"><div>' +
@@ -138,6 +143,7 @@
       '<div class="hero-card"><div class="badge">' + esc(g.badge) + '</div>' +
         '<h3>' + esc(g.name) + '</h3><p>' + esc(g.address) + '</p><p>' + phoneBlock + '</p>' +
         '<p><a class="map-link" href="' + esc(standaloneHref) + '">Open standalone website &rarr;</a></p>' +
+        repoCardLink +
         '<a class="map-link" target="_blank" rel="noopener" href="' + esc(mapsUrl) + '">Open in Google Maps</a></div>' +
       '</div></section>' +
       mapHeroHtml +
