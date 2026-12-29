@@ -88,6 +88,15 @@ def create_repo(repo_name, description, homepage, token):
         "auto_init": True,
     }
     status, data = api_request("POST", "/user/repos", token, payload)
+    if status == 422:
+        # Handle race condition or case-variant repo that already exists
+        owner = (data.get("owner") or {}).get("login") if isinstance(data, dict) else None
+        if not owner:
+            _, user_data = api_request("GET", "/user", token)
+            owner = (user_data or {}).get("login") if isinstance(user_data, dict) else DEFAULT_OWNER
+        exists, existing_info = repo_exists(owner or DEFAULT_OWNER, repo_name, token)
+        if exists:
+            return existing_info
     if status not in (200, 201):
         raise RuntimeError(f"Failed to create repo {repo_name}: HTTP {status} {data}")
     time.sleep(1.0)
@@ -138,10 +147,15 @@ def ensure_pages(owner, repo_name, branch, token):
     if status == 200:
         return data.get("html_url") or f"https://{owner}.github.io/{repo_name}/"
     payload = {"source": {"branch": branch, "path": "/"}}
-    post_status, post_data = api_request("POST", f"/repos/{owner}/{repo_name}/pages", token, payload)
-    if post_status in (200, 201, 409):
-        return (post_data.get("html_url") if isinstance(post_data, dict) else None) or f"https://{owner}.github.io/{repo_name}/"
-    print(f"Warning: could not enable Pages on {owner}/{repo_name}: HTTP {post_status} {post_data}")
+    for attempt in range(3):
+        post_status, post_data = api_request("POST", f"/repos/{owner}/{repo_name}/pages", token, payload)
+        if post_status in (200, 201, 409):
+            return (post_data.get("html_url") if isinstance(post_data, dict) else None) or f"https://{owner}.github.io/{repo_name}/"
+        if post_status in (404, 422) and attempt < 2:
+            time.sleep(1.5 * (attempt + 1))
+            continue
+        print(f"Warning: could not enable Pages on {owner}/{repo_name}: HTTP {post_status} {post_data}")
+        break
     return f"https://{owner}.github.io/{repo_name}/"
 
 
@@ -165,12 +179,21 @@ def save_state(state):
         json.dump(state, f, ensure_ascii=False, indent=2)
 
 
+def write_step_summary(lines):
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if not summary_path:
+        return
+    with open(summary_path, "a", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Create/update standalone GitHub repositories for every gym.")
     parser.add_argument("--owner", default=DEFAULT_OWNER, help="GitHub username/owner")
     parser.add_argument("--limit", type=int, default=0, help="Max new repos to create in one run (0 = unlimited)")
     parser.add_argument("--slug", default="", help="Only publish a single gym slug")
     parser.add_argument("--only-missing", action="store_true", help="Only create repos that do not exist yet")
+    parser.add_argument("--strict", action="store_true", help="Exit non-zero if any gym repo fails to publish")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without calling GitHub API writes")
     args = parser.parse_args()
 
@@ -192,6 +215,9 @@ def main():
 
     created_count = 0
     updated_count = 0
+    skipped_custom_count = 0
+    failed_repos = []
+    scope_error = False
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     try:
@@ -204,71 +230,106 @@ def main():
                 print(f"[DRY RUN] Would sync {rec['name']} -> https://github.com/{args.owner}/{repo_name}")
                 continue
 
-            exists, repo_info = repo_exists(args.owner, repo_name, token)
-            if not exists:
-                if args.limit > 0 and created_count >= args.limit:
-                    print(f"Reached daily limit ({args.limit} new repos); stopping.")
-                    break
-                desc = f"{rec['name']} - Gym website ({rec['area']}, Raipur)"
-                repo_info = create_repo(repo_name, desc, pages_url, token)
-                created_count += 1
-                print(f"Created repo: {args.owner}/{repo_name}")
-            elif args.only_missing:
+            try:
+                exists, repo_info = repo_exists(args.owner, repo_name, token)
+                if not exists:
+                    if args.limit > 0 and created_count >= args.limit:
+                        print(f"Reached daily limit ({args.limit} new repos); stopping.")
+                        break
+                    desc = f"{rec['name']} - Gym website ({rec['area']}, Raipur)"
+                    repo_info = create_repo(repo_name, desc, pages_url, token)
+                    created_count += 1
+                    print(f"Created repo: {args.owner}/{repo_name}")
+                elif args.only_missing:
+                    state[slug] = {
+                        "repo": f"{args.owner}/{repo_name}",
+                        "repoUrl": f"https://github.com/{args.owner}/{repo_name}",
+                        "pagesUrl": pages_url,
+                        "updatedAt": state.get(slug, {}).get("updatedAt", now_iso),
+                    }
+                    continue
+
+                default_branch = (repo_info or {}).get("default_branch") or "main"
+                custom, reason = is_custom_repo(args.owner, repo_name, token)
+                if custom:
+                    skipped_custom_count += 1
+                    print(f"Skipped overwriting custom app repo: {args.owner}/{repo_name} ({reason})")
+                else:
+                    html_doc = render_standalone_site(rec, include_directory_link=False)
+                    changed_html = upsert_file(
+                        args.owner,
+                        repo_name,
+                        "index.html",
+                        html_doc,
+                        f"Update website for {rec['name']}",
+                        token,
+                    )
+                    changed_readme = upsert_file(
+                        args.owner,
+                        repo_name,
+                        "README.md",
+                        make_readme(rec, pages_url),
+                        f"Update README for {rec['name']}",
+                        token,
+                    )
+                    changed_nojekyll = upsert_file(
+                        args.owner,
+                        repo_name,
+                        ".nojekyll",
+                        "",
+                        "Add .nojekyll for GitHub Pages",
+                        token,
+                    )
+                    pages_url = ensure_pages(args.owner, repo_name, default_branch, token)
+                    if changed_html or changed_readme or changed_nojekyll:
+                        updated_count += 1
+                        print(f"Uploaded website to https://github.com/{args.owner}/{repo_name} ({pages_url})")
+
                 state[slug] = {
                     "repo": f"{args.owner}/{repo_name}",
                     "repoUrl": f"https://github.com/{args.owner}/{repo_name}",
                     "pagesUrl": pages_url,
-                    "updatedAt": state.get(slug, {}).get("updatedAt", now_iso),
+                    "updatedAt": now_iso,
                 }
-                continue
-
-            default_branch = (repo_info or {}).get("default_branch") or "main"
-            custom, reason = is_custom_repo(args.owner, repo_name, token)
-            if custom:
-                print(f"Skipped overwriting custom app repo: {args.owner}/{repo_name} ({reason})")
-            else:
-                html_doc = render_standalone_site(rec, include_directory_link=False)
-                changed_html = upsert_file(
-                    args.owner,
-                    repo_name,
-                    "index.html",
-                    html_doc,
-                    f"Update website for {rec['name']}",
-                    token,
-                )
-                changed_readme = upsert_file(
-                    args.owner,
-                    repo_name,
-                    "README.md",
-                    make_readme(rec, pages_url),
-                    f"Update README for {rec['name']}",
-                    token,
-                )
-                changed_nojekyll = upsert_file(
-                    args.owner,
-                    repo_name,
-                    ".nojekyll",
-                    "",
-                    "Add .nojekyll for GitHub Pages",
-                    token,
-                )
-                pages_url = ensure_pages(args.owner, repo_name, default_branch, token)
-                if changed_html or changed_readme or changed_nojekyll:
-                    updated_count += 1
-                    print(f"Uploaded website to https://github.com/{args.owner}/{repo_name} ({pages_url})")
-
-            state[slug] = {
-                "repo": f"{args.owner}/{repo_name}",
-                "repoUrl": f"https://github.com/{args.owner}/{repo_name}",
-                "pagesUrl": pages_url,
-                "updatedAt": now_iso,
-            }
-            if idx % 10 == 0:
-                save_state(state)
+                if idx % 10 == 0:
+                    save_state(state)
+            except Exception as exc:
+                msg = str(exc)
+                failed_repos.append((f"{args.owner}/{repo_name}", msg))
+                print(f"Error syncing {args.owner}/{repo_name}: {msg}")
+                if "Resource not accessible by integration" in msg or "HTTP 403" in msg:
+                    scope_error = True
+                    print(
+                        "Token lacks permission to create/write other repositories. "
+                        "Use a classic PAT with 'repo' scope (or fine-grained PAT with Administration + Contents read/write across all repos) as GH_PAT."
+                    )
+                    break
     finally:
         if not args.dry_run and state:
             save_state(state)
-            print(f"Done. Created {created_count} new repos, updated {updated_count} repos. State saved to {STATE_PATH}.")
+        if not args.dry_run:
+            print(
+                f"Done. Created {created_count} new repos, updated {updated_count} repos, "
+                f"skipped {skipped_custom_count} custom repos, failed {len(failed_repos)} repos."
+            )
+            summary_lines = [
+                "### Individual Gym GitHub Repositories",
+                f"- **Created:** {created_count}",
+                f"- **Updated:** {updated_count}",
+                f"- **Skipped custom repos:** {skipped_custom_count}",
+                f"- **Failed:** {len(failed_repos)}",
+            ]
+            if scope_error:
+                summary_lines.append(
+                    "- **Action required:** `GH_PAT` lacks permission to create/write other repositories. "
+                    "Use a classic PAT with `repo` scope (or fine-grained PAT with **All repositories** + **Administration: Read & write** + **Contents: Read & write**)."
+                )
+            elif failed_repos:
+                summary_lines.append("- **Failures:** " + ", ".join(r for r, _ in failed_repos[:10]))
+            write_step_summary(summary_lines)
+
+    if args.strict and failed_repos:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

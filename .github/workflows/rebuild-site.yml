@@ -13,6 +13,7 @@ on:
       - gym_details_extra.json
       - generate_sites.py
       - publish_gym_repos.py
+      - tests/**
       - style.css
       - app.js
       - .github/workflows/rebuild-site.yml
@@ -66,8 +67,19 @@ jobs:
               os.remove('gym_details_extra.json')
           EOF
 
+      - name: Run pipeline tests
+        run: python -m unittest discover -s tests -v
+
       - name: Generate websites for every gym
-        run: python generate_sites.py
+        run: |
+          python generate_sites.py
+          GYM_COUNT=$(python -c "import json; print(len(json.load(open('sites/gyms.json', encoding='utf-8'))))")
+          {
+            echo "### Daily Gym Websites Build"
+            echo "- **Generated standalone websites:** ${GYM_COUNT}"
+            echo "- **Directory URL:** https://avinashkumar0710.github.io/raipur-gyms-no-website/"
+            echo "- **Standalone Sites Index:** https://avinashkumar0710.github.io/raipur-gyms-no-website/websites/"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Copy generated websites to the site root
         run: |
@@ -96,6 +108,15 @@ jobs:
             python publish_gym_repos.py --limit "$REPO_LIMIT"
           else
             echo "GH_PAT secret not set or individual repo publishing disabled; all standalone gym websites are still built and uploaded inside websites/<slug>/ in this repo."
+            {
+              echo "### Individual Gym GitHub Repositories"
+              if [ "$PUBLISH_FLAG" = "false" ]; then
+                echo "- Skipped because \`publish_individual_repos\` was set to \`false\`."
+              else
+                echo "- Skipped creating separate \`<gym-slug>\` repos because \`GH_PAT\` repository secret is not set."
+                echo "- To enable automatic daily creation/updating of a separate GitHub repository for every gym, add a \`GH_PAT\` secret (Classic PAT with \`repo\` scope) under **Settings -> Secrets and variables -> Actions**."
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Commit and push to GitHub if anything changed
