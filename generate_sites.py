@@ -10,6 +10,7 @@ from urllib.parse import quote_plus
 
 CSV_PATH = "raipur_gyms_no_website_with_contact.csv"
 DETAILS_PATH = "gym_details.json"
+PUBLISHED_REPOS_PATH = "published_repos.json"
 STYLE_PATH = "style.css"
 APP_PATH = "app.js"
 OUT_DIR = "sites"
@@ -132,7 +133,18 @@ def badge_text(note, hours):
     return "Raipur gym"
 
 
-def gym_record(gym, details):
+def load_published_repos(path=PUBLISHED_REPOS_PATH):
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def gym_record(gym, details, published_repos=None):
     name = gym['Gym Name']
     address = gym['Address']
     slug = gym['_slug']
@@ -145,7 +157,7 @@ def gym_record(gym, details):
     coords = d.get("coordinates") or {}
     place_id = d.get("placeId", "")
     trainer = d.get("trainer", "")
-    return {
+    record = {
         "slug": slug,
         "name": name,
         "rating": gym['Rating (Google Maps)'],
@@ -172,6 +184,13 @@ def gym_record(gym, details):
         "embedUrl": maps_embed_for(name, address, coords),
         "standalonePath": f"websites/{slug}/index.html",
     }
+    pub = (published_repos or {}).get(slug)
+    if isinstance(pub, dict):
+        if pub.get("repoUrl"):
+            record["repoUrl"] = pub["repoUrl"]
+        if pub.get("pagesUrl"):
+            record["pagesUrl"] = pub["pagesUrl"]
+    return record
 
 
 def make_stub(rec):
@@ -782,7 +801,7 @@ def make_sitemap(records):
     )
 
 
-def load_records(csv_path=CSV_PATH, details_path=DETAILS_PATH):
+def load_records(csv_path=CSV_PATH, details_path=DETAILS_PATH, published_repos_path=PUBLISHED_REPOS_PATH):
     with open(csv_path, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
         fieldnames = list(reader.fieldnames or [])
@@ -790,6 +809,8 @@ def load_records(csv_path=CSV_PATH, details_path=DETAILS_PATH):
 
     with open(details_path, 'r', encoding='utf-8') as f:
         details = json.load(f)
+
+    published_repos = load_published_repos(published_repos_path)
 
     # Drop exact duplicate rows (same name and same details); keep the first one.
     seen = set()
@@ -813,7 +834,7 @@ def load_records(csv_path=CSV_PATH, details_path=DETAILS_PATH):
         used_slugs.add(slug)
         gym['_slug'] = slug
 
-    records = [gym_record(g, details) for g in gyms]
+    records = [gym_record(g, details, published_repos) for g in gyms]
     return gyms, details, records
 
 

@@ -15,6 +15,7 @@ on:
       - publish_gym_repos.py
       - style.css
       - app.js
+      - tests/**
       - .github/workflows/rebuild-site.yml
   workflow_dispatch:
     inputs:
@@ -50,6 +51,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run pipeline tests
+        run: python -m unittest discover -s tests -v
+
       - name: Apply pending gym detail updates
         run: |
           python3 - <<'EOF'
@@ -81,7 +85,8 @@ jobs:
           touch .nojekyll
           rm -rf sites
 
-      - name: Optionally publish standalone GitHub repos for each gym
+      - name: Publish standalone GitHub repos for every gym
+        id: publish_repos
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
           EVENT_NAME: ${{ github.event_name }}
@@ -92,10 +97,45 @@ jobs:
           if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_PUBLISH" = "false" ]; then
             PUBLISH_FLAG="false"
           fi
-          if [ -n "$GH_PAT" ] && [ "$PUBLISH_FLAG" = "true" ]; then
-            python publish_gym_repos.py --limit "$REPO_LIMIT"
-          else
-            echo "GH_PAT secret not set or individual repo publishing disabled; all standalone gym websites are still built and uploaded inside websites/<slug>/ in this repo."
+          echo "publish_exit=0" >> "$GITHUB_OUTPUT"
+          echo "missing_pat=false" >> "$GITHUB_OUTPUT"
+
+          if [ "$PUBLISH_FLAG" != "true" ]; then
+            echo "Individual repo publishing disabled for this run."
+            exit 0
+          fi
+
+          if [ -z "$GH_PAT" ]; then
+            echo "missing_pat=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::GH_PAT repository secret is not set. Individual per-gym GitHub repositories were skipped; standalone websites were still built in websites/<slug>/."
+            {
+              echo "### Action Required: Add \`GH_PAT\` Secret for Daily Per-Gym Repositories"
+              echo ""
+              echo "All standalone gym websites were built in \`websites/<slug>/\`, **but individual per-gym repositories were skipped because \`secrets.GH_PAT\` is not configured.**"
+              echo ""
+              echo "To enable daily creation & syncing of \`https://github.com/avinashkumar0710/<gym-slug>\`:"
+              echo "1. Create a GitHub Personal Access Token with \`repo\` scope (or fine-grained token with **Administration**, **Contents**, and **Pages** read/write across your repositories)."
+              echo "2. Add it as a repository secret named \`GH_PAT\` in **Settings -> Secrets and variables -> Actions**."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          set +e
+          python publish_gym_repos.py --limit "$REPO_LIMIT"
+          PUBLISH_EXIT=$?
+          set -e
+          echo "publish_exit=$PUBLISH_EXIT" >> "$GITHUB_OUTPUT"
+
+          if [ -f published_repos.json ]; then
+            python generate_sites.py
+            find . -maxdepth 1 -type f -name '*.html' -delete
+            rm -rf websites
+            cp sites/*.html .
+            cp sites/gyms.json .
+            cp sites/sitemap.xml .
+            cp -r sites/websites .
+            touch .nojekyll
+            rm -rf sites
           fi
 
       - name: Commit and push to GitHub if anything changed
@@ -123,3 +163,13 @@ jobs:
             echo "Could not push after 3 tries."
             exit 1
           fi
+
+      - name: Verify individual repository sync result
+        if: steps.publish_repos.outputs.publish_exit != '0' || (github.event_name == 'workflow_dispatch' && steps.publish_repos.outputs.missing_pat == 'true')
+        run: |
+          if [ "${{ steps.publish_repos.outputs.missing_pat }}" = "true" ]; then
+            echo "::error::GH_PAT secret is missing. Add GH_PAT in Settings -> Secrets and variables -> Actions to publish individual gym repositories."
+            exit 1
+          fi
+          echo "::error::publish_gym_repos.py reported errors (exit code ${{ steps.publish_repos.outputs.publish_exit }}). Partial state was saved; see step summary."
+          exit 1
